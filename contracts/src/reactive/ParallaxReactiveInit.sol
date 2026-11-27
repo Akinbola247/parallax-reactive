@@ -21,7 +21,7 @@ contract ParallaxReactiveInit is DiamondInit {
         bool subscribe; // false in environments without a system contract
     }
 
-    function init(InitArgs calldata a) external {
+    function init(InitArgs calldata a) external payable {
         _registerStandardInterfaces();
         LibReactive.Storage storage s = LibReactive.store();
         s.origin = a.origin;

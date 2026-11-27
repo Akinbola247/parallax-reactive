@@ -16,7 +16,7 @@ contract ParallaxHookInit is DiamondInit {
         LibShield.Config config;
     }
 
-    function init(InitArgs calldata a) external {
+    function init(InitArgs calldata a) external payable {
         _registerStandardInterfaces();
         LibShield.validate(a.config);
         LibShield.Storage storage s = LibShield.store();

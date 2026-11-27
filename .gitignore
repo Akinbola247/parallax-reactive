@@ -19,3 +19,5 @@ web/out/
 
 # local scratch
 demo/raw/
+contracts/deployments/fork-*.json
+contracts/broadcast/

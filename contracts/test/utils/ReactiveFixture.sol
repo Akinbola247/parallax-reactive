@@ -107,8 +107,10 @@ abstract contract ReactiveFixture is Test {
             subscribe: true
         });
         IDiamond.FacetCut[] memory cuts = ParallaxCuts.reactiveCuts(core, f);
+        // funded at deployment, as on Lasna: the initialiser must accept msg.value
+        vm.deal(address(this), address(this).balance + 1 ether);
         reactive = IParallaxReactive(
-            address(new Diamond(reactiveOwner, cuts, init, abi.encodeCall(IReactiveInit.init, (a))))
+            address(new Diamond{value: 1 ether}(reactiveOwner, cuts, init, abi.encodeCall(IReactiveInit.init, (a))))
         );
     }
 
