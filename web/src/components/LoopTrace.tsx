@@ -141,12 +141,13 @@ export function LoopTrace({ items, emptyText }: { items: LoopTraceItem[]; emptyT
 function Timeline({ item, span, play }: { item: LoopTraceItem; span: number; play: number }) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const w = Math.max(280, width);
-  const labelW = w < 560 ? 0 : 150;
-  const iw = w - labelW - 12;
-  const laneH = 46;
+  const narrow = w < 560;
+  const labelW = narrow ? 10 : 150;
+  const iw = w - labelW - 16;
+  const laneH = narrow ? 52 : 46;
   const h = laneH * 3 + 30;
   const x = (t: number) => labelW + (t / span) * iw;
-  const pts = LANES.map((l, i) => ({ t: item[l.key].t, y: i * laneH + laneH / 2 }));
+  const pts = LANES.map((l, i) => ({ t: item[l.key].t, y: i * laneH + laneH / 2 + (narrow ? 6 : 0) }));
   const seconds = Array.from({ length: span / 1000 + 1 }, (_, i) => i * 1000);
 
   return (
@@ -162,7 +163,7 @@ function Timeline({ item, span, play }: { item: LoopTraceItem; span: number; pla
               {ticks.map((t) => (
                 <line key={t} x1={x(t)} x2={x(t)} y1={y + laneH - 1} y2={y + laneH - (l.cadence === 200 ? 5 : 9)} stroke="var(--rule-strong)" />
               ))}
-              {labelW ? (
+              {!narrow ? (
                 <>
                   <text x={0} y={y + laneH / 2 - 2} fontSize={12} fill="var(--ink)" fontWeight={600}>
                     {l.name}
@@ -172,7 +173,7 @@ function Timeline({ item, span, play }: { item: LoopTraceItem; span: number; pla
                   </text>
                 </>
               ) : (
-                <text x={4} y={y + 13} fontSize={10.5} fill="var(--ink-3)" className="num">
+                <text x={w - 2} y={y + 12} fontSize={10.5} fill="var(--ink-3)" className="num" textAnchor="end">
                   {l.name}
                 </text>
               )}
@@ -206,7 +207,14 @@ function Timeline({ item, span, play }: { item: LoopTraceItem; span: number; pla
           play >= p.t ? (
             <g key={i}>
               <circle cx={x(p.t)} cy={p.y} r={5} fill="var(--signal)" stroke="var(--paper)" strokeWidth={2} />
-              <text x={x(p.t) + 9} y={p.y - 8} fontSize={11} fill="var(--ink)" className="num">
+              <text
+                x={x(p.t) > w - 90 ? x(p.t) - 9 : x(p.t) + 9}
+                textAnchor={x(p.t) > w - 90 ? "end" : "start"}
+                y={p.y - 8}
+                fontSize={11}
+                fill="var(--ink)"
+                className="num"
+              >
                 {fmtMs(p.t)} ms
               </text>
             </g>

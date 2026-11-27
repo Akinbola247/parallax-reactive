@@ -54,17 +54,20 @@ export function LatencyDist({ rows, unitNote }: { rows: LatencyRow[]; unitNote: 
             </g>
           ))}
           <line x1={m.l} x2={m.l + iw} y1={h - m.b} y2={h - m.b} stroke="var(--rule-strong)" />
-          {[
-            { v: p50, label: `p50 ${fmtMs(p50)} ms` },
-            { v: p95, label: `p95 ${fmtMs(p95)} ms` },
-          ].map((q, i) => (
-            <g key={i}>
-              <line x1={x(q.v)} x2={x(q.v)} y1={m.t - 8} y2={h - m.b} stroke="var(--ink)" strokeWidth={1} />
-              <text x={x(q.v) + (i ? 6 : -6)} y={m.t - 12} textAnchor={i ? "start" : "end"} fontSize={11} fill="var(--ink)" className="num">
-                {q.label}
-              </text>
-            </g>
+          {[p50, p95].map((v, i) => (
+            <line key={i} x1={x(v)} x2={x(v)} y1={m.t - 8} y2={h - m.b} stroke="var(--ink)" strokeWidth={1} />
           ))}
+          {(() => {
+            // one combined label, kept inside the plot whatever the width
+            const label = `p50 ${fmtMs(p50)} ms · p95 ${fmtMs(p95)} ms`;
+            const approx = label.length * 6.6;
+            const lx = Math.min(Math.max(x(p50) - approx / 2, m.l), w - m.r - approx);
+            return (
+              <text x={lx} y={m.t - 12} fontSize={11} fill="var(--ink)" className="num">
+                {label}
+              </text>
+            );
+          })()}
           {full.map((v, i) => {
             const cy = (h - m.b + m.t) / 2 + (lane.get(i) ?? 0) * 11;
             return (

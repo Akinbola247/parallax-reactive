@@ -22,7 +22,7 @@ export function ArbWindow({ loopP50, loopP95, arbLandP50, pools }: { loopP50: nu
   const w = Math.max(280, width);
   const span = Math.ceil((Math.max(loopP95, arbLandP50 ?? 0) + 1500) / 1000) * 1000;
   const h = 120;
-  const m = { l: 8, r: 8 };
+  const m = { l: 12, r: 14 };
   const iw = w - m.l - m.r;
   const x = (t: number) => m.l + (t / span) * iw;
   const secs = Array.from({ length: span / 1000 + 1 }, (_, i) => i * 1000);
@@ -35,10 +35,10 @@ export function ArbWindow({ loopP50, loopP95, arbLandP50, pools }: { loopP50: nu
           <rect x={x(open0)} y={22} width={Math.max(0, x(loopP50) - x(open0))} height={48} fill="var(--signal-wash)" />
           <rect x={x(loopP50)} y={22} width={Math.max(0, x(span) - x(loopP50))} height={48} fill="var(--paper-3)" />
           <text x={x(open0) + 6} y={38} fontSize={11} fill="var(--ink)">
-            window: arbitrage pays the base fee
+            {w < 640 ? "base fee" : "window: arbitrage pays the base fee"}
           </text>
           <text x={x(loopP50) + 6} y={38} fontSize={11} fill="var(--ink)">
-            shielded: arbitrage pays the surge
+            {w < 640 ? "surge" : "shielded: arbitrage pays the surge"}
           </text>
           <line x1={x(loopP50)} x2={x(loopP50)} y1={16} y2={76} stroke="var(--signal)" strokeWidth={2} />
           <text x={x(loopP50) + 6} y={62} fontSize={11} fill="var(--ink-2)" className="num">
