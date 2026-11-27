@@ -5,9 +5,9 @@ import { createPublicClient, http, parseAbi, parseAbiItem, type Hex, type Public
 import { deployments } from "./data";
 
 const RPC = {
-  base: "https://sepolia.base.org",
-  uni: "https://sepolia.unichain.org",
-  lasna: "https://lasna-rpc.rnk.dev/",
+  base: process.env.NEXT_PUBLIC_RPC_BASE || "https://sepolia.base.org",
+  uni: process.env.NEXT_PUBLIC_RPC_UNI || "https://sepolia.unichain.org",
+  lasna: process.env.NEXT_PUBLIC_RPC_LASNA || "https://lasna-rpc.rnk.dev/",
 };
 const STATE_VIEW = {
   base: "0x571291b572ed32ce6751a2cb2486ebee8defb9b4",
@@ -128,10 +128,11 @@ export function useLive(enabled: boolean, pollMs = 3000): LiveState {
           uni.readContract({ address: h.hook as `0x${string}`, abi: hookAbi, functionName: "previewFee", args: [shieldedKey, !buyZeroForOne] }),
         ]);
 
-        // incremental history (last ~30 min on first load)
-        const bFrom = cursor.current.base ?? bA.block - 9_000n;
-        const uFrom = cursor.current.uni ?? uA.block - 1_800n;
-        const [bLogs, uLogs, refLogs] = await Promise.all([
+        // incremental history (last ~30 min on first load, never before deployment)
+        const maxB = (a: bigint, b: bigint) => (a > b ? a : b);
+        const bFrom = cursor.current.base ?? maxB(bA.block - 9_000n, BigInt(o.deployBlock));
+        const uFrom = cursor.current.uni ?? maxB(uA.block - 1_800n, BigInt(h.deployBlock));
+        const history = Promise.all([
           logsChunked((a, b) => base.getLogs({ address: o.poolManager as `0x${string}`, event: swapEvent, args: { id: o.poolId }, fromBlock: a, toBlock: b }), bFrom, bA.block),
           logsChunked(
             (a, b) =>
@@ -141,8 +142,13 @@ export function useLive(enabled: boolean, pollMs = 3000): LiveState {
           ),
           logsChunked((a, b) => uni.getLogs({ address: h.hook as `0x${string}`, event: refUpdated, fromBlock: a, toBlock: b }), uFrom, uA.block),
         ]);
-        cursor.current.base = bA.block + 1n;
-        cursor.current.uni = uA.block + 1n;
+        // a failing log query must not blank the live readouts
+        let historyOk = true;
+        const [bLogs, uLogs, refLogs] = await history.catch(() => ((historyOk = false), [[], [], []] as [never[], never[], never[]]));
+        if (historyOk) {
+          cursor.current.base = bA.block + 1n;
+          cursor.current.uni = uA.block + 1n;
+        }
 
         const s = acc.current;
         const series = {

@@ -43,7 +43,7 @@ export function FeeCurve({ config = DEFAULT_CONFIG }: { config?: ShieldConfig })
   return (
     <div>
       <div ref={ref} style={{ position: "relative" }}>
-        <svg width={w} height={h} role="img" aria-label="Surge fee as a function of divergence, at the selected time since the origin swap">
+        <svg width={w} height={h} role="img" aria-label="Surge fee as a function of divergence, at the selected time since the reference landed">
           {fy.map((v) => (
             <g key={v}>
               <line x1={m.l} x2={m.l + iw} y1={y(v)} y2={y(v)} stroke="var(--rule)" />
@@ -77,7 +77,7 @@ export function FeeCurve({ config = DEFAULT_CONFIG }: { config?: ShieldConfig })
         </svg>
       </div>
       <label style={{ display: "grid", gridTemplateColumns: "auto 1fr auto", gap: 12, alignItems: "center", marginTop: 8 }}>
-        <span className="eyebrow">Time since origin swap</span>
+        <span className="eyebrow">Time since the reference landed</span>
         <input
           type="range"
           min={0}

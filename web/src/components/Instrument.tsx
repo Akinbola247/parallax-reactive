@@ -131,7 +131,7 @@ export function Instrument() {
       shieldedTick: shTick,
       controlTick: last(ct),
       hookRefTick: hookRef?.tick,
-      feeShielded: hookRef ? feeFor(DEFAULT_CONFIG, gap, Math.max(0, c - hookRef.originMs)) : DEFAULT_CONFIG.baseFee,
+      feeShielded: hookRef ? feeFor(DEFAULT_CONFIG, gap, Math.max(0, c - hookRef.t)) : DEFAULT_CONFIG.baseFee,
       lp: {
         shielded: tr.filter((x) => x.pool === "shielded").reduce((a, x) => a + x.pnl, 0),
         control: tr.filter((x) => x.pool === "control").reduce((a, x) => a + x.pnl, 0),

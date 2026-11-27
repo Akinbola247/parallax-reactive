@@ -123,7 +123,7 @@ function readJson<T>(name: string): T {
 }
 
 const names =
-  MODE === "fork"
+  (process.env.PARALLAX_DEPLOYMENTS ?? MODE) === "fork"
     ? { origin: "fork-base", reactive: "fork-lasna", hook: "fork-unichain" }
     : { origin: "base-sepolia", reactive: "lasna", hook: "unichain-sepolia" };
 

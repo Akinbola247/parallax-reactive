@@ -151,15 +151,22 @@ export function DivergenceChart({
           if (!l) return null;
           return <circle key={s.key} cx={x(t1)} cy={y(priceAt(l.tick))} r={4} fill={s.color} stroke="var(--paper)" strokeWidth={2} />;
         })}
-        {SERIES.map((s, i) => {
-          const l = lastOf(s.key);
-          if (!l) return null;
-          return (
-            <text key={s.key} x={x(t1) + 8} y={y(priceAt(l.tick))} dy={`${0.32 + (i - 1) * 0.0}em`} fontSize={11} fill="var(--ink-2)" className="num">
-              {fmtNum(priceAt(l.tick), 1)}
-            </text>
-          );
-        })}
+        {(() => {
+          // end labels only where they do not collide; the legend and tooltip carry the rest
+          const placed: number[] = [];
+          return SERIES.map((s) => {
+            const l = lastOf(s.key);
+            if (!l) return null;
+            const yy = y(priceAt(l.tick));
+            if (placed.some((p) => Math.abs(p - yy) < 13)) return null;
+            placed.push(yy);
+            return (
+              <text key={s.key} x={x(t1) + 8} y={yy} dy="0.32em" fontSize={11} fill="var(--ink-2)" className="num">
+                {fmtNum(priceAt(l.tick), 1)}
+              </text>
+            );
+          });
+        })()}
         {hover !== null && hoverT !== null ? (
           <line x1={hover} x2={hover} y1={m.top} y2={m.top + ih} stroke="var(--ink-3)" strokeWidth={1} />
         ) : null}

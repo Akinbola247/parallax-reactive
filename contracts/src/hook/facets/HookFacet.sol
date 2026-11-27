@@ -105,9 +105,9 @@ contract HookFacet {
             q.fee = c.baseFee;
             return (q, poolTick);
         }
-        uint256 nowMs = block.timestamp * 1000;
-        uint256 originMs = s.ref.originTimestampMs;
-        uint256 elapsedMs = nowMs > originMs ? nowMs - originMs : 0;
+        // Decay runs on this chain's clock from the moment the reference landed, so it
+        // never depends on cross-chain clock agreement (and never on block counts).
+        uint256 elapsedMs = (block.timestamp - s.ref.receivedAt) * 1000;
         q = LibShield.computeFee(
             c,
             s.ref.tick,

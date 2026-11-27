@@ -25,7 +25,7 @@ library LibShield {
         uint24 maxFee; // hard cap on the dynamic fee
         uint24 deadbandTicks; // divergence below this is treated as noise
         uint16 captureBps; // share of the divergence charged as surge (10_000 = 100%)
-        uint32 halfLifeMs; // surge halves every `halfLifeMs` after the origin event
+        uint32 halfLifeMs; // surge halves every `halfLifeMs` after the reference lands
         bool paused; // when true every swap pays `baseFee`
     }
 
@@ -118,7 +118,7 @@ library LibShield {
     /// @param refTick canonical reference tick
     /// @param poolCanonicalTick canonical tick of the pool before the swap
     /// @param moveUp whether the swap pushes the canonical price up
-    /// @param elapsedMs time since the origin event
+    /// @param elapsedMs time since the reference landed on this chain
     function computeFee(Config memory c, int24 refTick, int24 poolCanonicalTick, bool moveUp, uint256 elapsedMs)
         internal
         pure
