@@ -1,0 +1,11 @@
+{
+  "baseIsCurrency0": false,
+  "chainId": 84532,
+  "deployBlock": 64426828,
+  "fee": 500,
+  "pETH": "0xd1Ec9252ABcB844437086F82282E1193B2a9A9bB",
+  "pUSD": "0x4Aa5cb072f836ed0Bc7fb69E2861F13862B7Ba6b",
+  "poolId": "0xc8103e4a9533b16e3db6e7f9bef029cac24a16df045ff7328bd3c2fb4e46d0d1",
+  "poolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+  "tickSpacing": 10
+}

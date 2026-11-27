@@ -52,7 +52,7 @@ async function main() {
   await scrollTo("#latency");
   const dots = page.locator("#latency svg g[tabindex]");
   for (let i = 0; i < Math.min(4, await dots.count()); i++) {
-    await dots.nth(i * 3).hover();
+    await dots.nth(i * 3).hover({ force: true });
     await pause(900);
   }
   await pause(2500);

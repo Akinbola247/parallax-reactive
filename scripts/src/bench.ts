@@ -73,11 +73,16 @@ async function waitLog(
   const t0 = Date.now();
   let from = fromBlock;
   for (;;) {
-    const head = await client.getBlockNumber({ cacheTime: 0 });
-    if (head >= from) {
-      const logs = await client.getLogs({ address, event, args, fromBlock: from, toBlock: head } as never);
-      if (logs.length) return { log: logs[0] as unknown as { transactionHash: Hash; blockNumber: bigint; transactionIndex: number; args: Record<string, unknown> }, seenAt: Date.now() };
-      from = head > 3n ? head - 3n : head; // small overlap: some RPCs lag on logs
+    try {
+      const head = await client.getBlockNumber({ cacheTime: 0 });
+      if (head >= from) {
+        // public RPCs are load-balanced; a lagging node can reject a range ending at another node's head
+        const logs = await client.getLogs({ address, event, args, fromBlock: from, toBlock: head } as never);
+        if (logs.length) return { log: logs[0] as unknown as { transactionHash: Hash; blockNumber: bigint; transactionIndex: number; args: Record<string, unknown> }, seenAt: Date.now() };
+        from = head > 3n ? head - 3n : head; // small overlap: some RPCs lag on logs
+      }
+    } catch {
+      /* transient RPC error: retry on the next poll */
     }
     if (Date.now() - t0 > STAGE_TIMEOUT_MS) throw new Error(`${eventName} timeout`);
     await sleep(POLL_MS);
