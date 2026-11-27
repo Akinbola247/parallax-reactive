@@ -21,3 +21,5 @@ web/out/
 demo/raw/
 contracts/deployments/fork-*.json
 contracts/broadcast/
+data/bench-fork-*
+data/arb-fork.jsonl
