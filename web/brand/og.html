@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1200px;height:630px;background:#f2efe8;color:#16150f;font-family:'Inter Tight',sans-serif;overflow:hidden}
+  .wrap{position:absolute;inset:56px 64px}
+  .eyebrow{font:500 15px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#847f74}
+  h1{font-size:76px;line-height:.98;letter-spacing:-.035em;font-weight:600;margin:28px 0 0;max-width:900px}
+  h1 em{font-style:normal;color:#c23a1b}
+  .row{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end}
+  .lockup{display:flex;align-items:center;gap:16px;font-weight:600;font-size:24px;letter-spacing:.24em}
+  .chain{font:400 17px 'JetBrains Mono',monospace;color:#4a4740}
+  .chain b{color:#c23a1b;font-weight:500}
+  svg.ruler{position:absolute;left:0;right:0;top:250px}
+</style></head><body><div class="wrap">
+<div class="eyebrow">Cross-chain LVR shield · Uniswap v4 · Reactive Network</div>
+<h1>The price moved on Base.<br>Your pool hasn't heard yet.<br><em>Parallax tells it.</em></h1>
+<div class="row">
+  <div class="lockup"><svg width="44" height="44" viewBox="0 0 32 32"><polygon points="4,27 9.5,27 17,5 14,5" fill="#16150f"/><polygon points="13.5,27 19,27 26.5,5 23.5,5" fill="#d9411e"/><rect x="2" y="29" width="28" height="1" fill="#16150f"/><rect x="2" y="27" width="1" height="2" fill="#16150f"/><rect x="29" y="27" width="1" height="2" fill="#16150f"/></svg>PARALLAX</div>
+  <div class="chain">Base Sepolia <b>→</b> Reactive Lasna <b>→</b> Unichain Sepolia</div>
+</div>
+<svg id="r" class="ruler" style="top:auto;bottom:70px" width="1072" height="16"></svg>
+</div>
+<script>
+const s=document.getElementById('r');let h='';for(let i=0;i<=134;i++){const x=i*8+0.5;const m=i%10===0;h+=`<line x1="${x}" x2="${x}" y1="${m?0:i%5===0?6:10}" y2="16" stroke="${i===80?'#d9411e':'#a9a395'}" stroke-width="${i===80?2:1}"/>`}s.innerHTML=h+'<line x1="0" x2="1072" y1="15.5" y2="15.5" stroke="#a9a395"/>';
+</script></body></html>
