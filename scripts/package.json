@@ -16,8 +16,9 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "playwright": "^1.65.1",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^5.9.3"
   },
   "private": true,
   "type": "module"

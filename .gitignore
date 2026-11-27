@@ -23,3 +23,6 @@ contracts/deployments/fork-*.json
 contracts/broadcast/
 data/bench-fork-*
 data/arb-fork.jsonl
+web/.next/
+web/out/
+web/next-env.d.ts

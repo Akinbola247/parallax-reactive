@@ -37,6 +37,7 @@ export type ArbRecord = {
   baseDelta?: number; // pETH received (+) / paid (-) by the arbitrageur
   quoteDelta?: number; // pUSD received (+) / paid (-)
   pnlQuote?: number; // valued at the reference price
+  tickAfter?: number; // canonical pool tick after the trade
 };
 
 const MIN_EDGE_TICKS = Number(arg("min-edge", "4"));
@@ -141,6 +142,7 @@ export async function settle(r: ArbRecord): Promise<ArbRecord> {
           r.baseDelta = p.baseIsCurrency0 ? a0 : a1;
           r.quoteDelta = p.baseIsCurrency0 ? a1 : a0;
           r.pnlQuote = r.quoteDelta + r.baseDelta * priceAtCanonicalTick(r.refTick);
+          r.tickAfter = canonical(Number(ev.args.tick), p.baseIsCurrency0);
         }
       } else if (log.address.toLowerCase() === p.hook.toLowerCase()) {
         const ev = decodeEventLog({ abi: hookAbi, data: log.data as Hex, topics: log.topics as [Hex, ...Hex[]] });
