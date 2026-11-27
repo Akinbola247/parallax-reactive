@@ -1,0 +1,25 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 800
+bytecode_hash = "none"
+ffi = false
+fs_permissions = [{ access = "read-write", path = "./deployments" }, { access = "read", path = "./out" }]
+# PoolManager (tests only) pins solc 0.8.26, reactive-lib-omni needs >= 0.8.29:
+# solc is auto-detected per compilation unit.
+
+[profile.default.fuzz]
+runs = 1000
+
+[rpc_endpoints]
+base_sepolia = "https://sepolia.base.org"
+unichain_sepolia = "https://sepolia.unichain.org"
+lasna = "https://lasna-rpc.rnk.dev/"
+
+[lint]
+lint_on_build = false

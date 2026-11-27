@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.key
+
+# foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/31337/
+contracts/broadcast/**/dry-run/
+
+# node / next
+node_modules/
+.next/
+web/out/
+*.tsbuildinfo
+.DS_Store
+
+# local scratch
+demo/raw/
