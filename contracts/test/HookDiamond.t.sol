@@ -193,6 +193,14 @@ contract HookDiamondTest is HookFixture {
         assertApproxEqAbs(f2 - 500, (f0 - 500) / 4, 1);
     }
 
+    function test_decayIgnoresCrossChainClockSkew() public {
+        vm.warp(1_795_800_000);
+        // origin clock claims the swap happened an hour ago: decay must still start at receipt
+        _deliver(1, START_CANONICAL_TICK + 200, uint64(block.timestamp - 3600) * 1000);
+        (uint24 fee,,,,) = hook.previewFee(shieldedKey, _buyBaseZeroForOne());
+        assertApproxEqAbs(fee, 18_500, 100);
+    }
+
     function test_pausedChargesBase() public {
         _deliver(1, START_CANONICAL_TICK + 200, uint64(block.timestamp) * 1000);
         vm.prank(owner);

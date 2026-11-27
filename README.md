@@ -140,7 +140,7 @@ Prerequisites: Foundry ≥ 1.5, Node 22, `jq`, `bc`.
 ```bash
 git clone https://github.com/Akinbola247/parallax-reactive && cd parallax-reactive
 git submodule update --init          # forge-std, v4-core, v4-periphery, solmate, reactive-lib-omni (pinned)
-cd contracts && forge test           # 52 tests
+cd contracts && forge test           # 53 tests
 ```
 
 ### Rehearse the whole loop on forks (no funds needed)
@@ -182,10 +182,10 @@ Web: `cd web && npm ci && npm run dev`. The site reads the chains through public
 
 ## Tests
 
-`forge test`: 52 tests across 5 suites.
+`forge test`: 53 tests across 5 suites.
 
 - `ShieldMath.t.sol`: fee curve and decay, with unit tests and fuzzing (bounds, monotonic in gap and time, symmetry, orientation, validation)
-- `HookDiamond.t.sol`: a real v4 `PoolManager`. Covers mined address flags, selector routing through the diamond, rejection of static-fee pools, `onlyPoolManager`, callback authentication (direct caller, foreign reactive contract), stale-sequence handling, decay by timestamp rather than blocks, pause, owner-only config, facet upgrade, and shielded vs control economics
+- `HookDiamond.t.sol`: a real v4 `PoolManager`. Covers mined address flags, selector routing through the diamond, rejection of static-fee pools, `onlyPoolManager`, callback authentication (direct caller, foreign reactive contract), stale-sequence handling, decay by timestamp rather than blocks and immune to cross-chain clock skew, pause, owner-only config, facet upgrade, and shielded vs control economics
 - `ReactiveDiamond.t.sol`: a mocked Omni system contract at `0x8888…`. Covers subscription from the constructor (the diamond is the subscriber), `onlySystem`, payload layout with the reserved first argument, threshold, filters, inverted pools, the origin clock (fuzzed), `pay` and `coverDebt`
 - `FullLoop.t.sol`: a real v4 `Swap` log → `react()` → proxy injection → hook → fee on the next arbitrage, including reversals and a callback gas budget check
 
