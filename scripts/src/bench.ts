@@ -17,7 +17,7 @@
 import { mkdirSync, writeFileSync, copyFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { type Abi, type AbiEvent, type Address, type Hash, type Hex, type PublicClient } from "viem";
-import { DATA_DIR, MODE, ROOT, EXPLORER, arg, clients, deployments, sleep } from "./config.js";
+import { DATA_DIR, MODE, ROOT, EXPLORER, arg, clients, deployments, retry, sleep } from "./config.js";
 import { hookAbi, reactiveAbi } from "./abis.js";
 import { shock } from "./shock.js";
 import { arbOnce, settle, type ArbRecord } from "./arb-bot.js";
@@ -42,10 +42,14 @@ export type BenchRow = {
 };
 
 async function blockTimestampMs(client: PublicClient, block: bigint): Promise<{ s: number; ms: number }> {
-  const raw = (await client.request({
-    method: "eth_getBlockByNumber",
-    params: [`0x${block.toString(16)}`, false],
-  })) as { timestamp: Hex; timestampMs?: Hex };
+  const raw = await retry(async () => {
+    const b = (await client.request({
+      method: "eth_getBlockByNumber",
+      params: [`0x${block.toString(16)}`, false],
+    })) as { timestamp: Hex; timestampMs?: Hex } | null;
+    if (!b) throw new Error(`block ${block} not found yet`);
+    return b;
+  });
   const s = Number(BigInt(raw.timestamp));
   return { s, ms: raw.timestampMs ? Number(BigInt(raw.timestampMs)) : s * 1000 };
 }
@@ -120,7 +124,10 @@ export async function runOne(i: number, dir: "up" | "down", ticks: number, withA
       if (reactionMs) await sleep(reactionMs);
       const recs = await arbOnce(row.toTick);
       return Promise.all(recs.map(settle));
-    })();
+    })().catch((e) => {
+      console.error("arb pass failed:", (e as Error).message);
+      return [] as ArbRecord[];
+    });
   }
 
   // Stage 2 + 3 in parallel (whichever arrives first is still timestamped correctly)
@@ -151,8 +158,12 @@ export async function runOne(i: number, dir: "up" | "down", ticks: number, withA
   if (arbPromise) {
     row.arbs = await arbPromise;
     // a second pass after the reference landed: what is left to take, at the surge price
-    const post = await arbOnce(row.toTick);
-    row.postArbs = await Promise.all(post.map(settle));
+    try {
+      const post = await arbOnce(row.toTick);
+      row.postArbs = await Promise.all(post.map(settle));
+    } catch (e) {
+      console.error("post-callback arb pass failed:", (e as Error).message);
+    }
   }
 
   const wall = row.destination.seenAt! - row.origin.seenAt!;
@@ -197,7 +208,7 @@ async function main() {
   const latest = resolve(DATA_DIR, `bench-${MODE}-${label}-latest.json`);
   copyFileSync(file, latest);
   console.log(`wrote ${file}`);
-  const web = resolve(ROOT, "web/public/data");
+  const web = resolve(ROOT, "web/src/data");
   if (MODE === "testnet" && existsSync(web)) copyFileSync(file, resolve(web, `bench-${label}.json`));
 }
 

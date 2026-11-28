@@ -14,7 +14,7 @@
 import { appendFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { decodeEventLog, type Address, type Hash, type Hex } from "viem";
-import { ADDR, DATA_DIR, MODE, EXPLORER, arg, clients, deployments, sleep, wallets } from "./config.js";
+import { ADDR, DATA_DIR, MODE, EXPLORER, arg, clients, deployments, retry, sleep, wallets } from "./config.js";
 import { hookAbi, poolManagerAbi, swapRouterAbi } from "./abis.js";
 import { ensureAllowance, originCanonicalTick, slot0, unichainPools, type PoolKey } from "./pools.js";
 import { canonical, priceAtCanonicalTick, sqrtPriceAtTick, zeroForOneFor, poolTickFromCanonical } from "./math.js";
@@ -126,7 +126,7 @@ export async function arbOnce(refTick?: number): Promise<ArbRecord[]> {
 export async function settle(r: ArbRecord): Promise<ArbRecord> {
   const p = unichainPools();
   const rc = await clients.uni.waitForTransactionReceipt({ hash: r.hash, pollingInterval: 150 });
-  const block = await clients.uni.getBlock({ blockNumber: rc.blockNumber });
+  const block = await retry(() => clients.uni.getBlock({ blockNumber: rc.blockNumber }));
   r.block = Number(rc.blockNumber);
   r.txIndex = rc.transactionIndex;
   r.timestamp = Number(block.timestamp);

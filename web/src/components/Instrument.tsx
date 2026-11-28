@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { benchArb, deployments } from "@/lib/data";
+import { replayBench as benchArb, deployments } from "@/lib/data";
 import { useLive } from "@/lib/live";
 import { priceAt, bpsBetween, fmtNum, fmtInt } from "@/lib/format";
 import type { ArbRecord } from "@/lib/types";
@@ -37,6 +37,7 @@ function useReplayModel() {
         trades.push({ t, pool: a.pool, pnl: -(a.pnlQuote ?? 0), fee: a.feePaidPips ?? 0 });
       }
     }
+    if (!reference.length) reference.push({ t: Date.now(), tick: 80067 });
     const start = Math.min(...reference.map((p) => p.t));
     const end = Math.max(...reference.map((p) => p.t), ...arrivals.map((a) => a.t), ...trades.map((x) => x.t)) + 1500;
     return { reference, shielded, control, arrivals, trades, start, end, mode: benchArb.meta?.mode ?? "testnet" };
@@ -212,7 +213,7 @@ export function Instrument() {
           fee={view.feeShielded}
           lp={view.lp.shielded}
           swaps={view.counts.shielded}
-          extra={`${fmtInt(view.counts.surged)} paid a surge`}
+          extra={mode === "live" ? `${fmtInt(view.counts.surged)} surged since deploy` : `${fmtInt(view.counts.surged)} paid a surge`}
         />
         <PoolCard
           name="Control pool"

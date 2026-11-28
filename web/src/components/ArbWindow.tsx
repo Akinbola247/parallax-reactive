@@ -46,9 +46,16 @@ export function ArbWindow({ loopP50, loopP95, arbLandP50, pools }: { loopP50: nu
           </text>
           {arbLandP50 !== undefined ? (
             <g>
-              <circle cx={x(arbLandP50)} cy={62} r={4.5} fill="var(--ink)" stroke="var(--paper)" strokeWidth={2} />
-              <text x={x(arbLandP50) - 8} y={58} fontSize={11} fill="var(--ink-2)" textAnchor="end" className="num">
-                fast arb lands {fmtMs(arbLandP50)} ms
+              <circle cx={x(arbLandP50)} cy={46} r={4.5} fill="var(--ink)" stroke="var(--paper)" strokeWidth={2} />
+              <text
+                x={x(arbLandP50) > w - 150 ? x(arbLandP50) - 9 : x(arbLandP50) + 9}
+                textAnchor={x(arbLandP50) > w - 150 ? "end" : "start"}
+                y={50}
+                fontSize={11}
+                fill="var(--ink-2)"
+                className="num"
+              >
+                bot&apos;s arb lands p50 {fmtMs(arbLandP50)} ms
               </text>
             </g>
           ) : null}

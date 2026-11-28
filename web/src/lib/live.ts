@@ -128,10 +128,10 @@ export function useLive(enabled: boolean, pollMs = 3000): LiveState {
           uni.readContract({ address: h.hook as `0x${string}`, abi: hookAbi, functionName: "previewFee", args: [shieldedKey, !buyZeroForOne] }),
         ]);
 
-        // incremental history (last ~30 min on first load, never before deployment)
+        // incremental history (last ~4 h on first load, never before deployment)
         const maxB = (a: bigint, b: bigint) => (a > b ? a : b);
-        const bFrom = cursor.current.base ?? maxB(bA.block - 9_000n, BigInt(o.deployBlock));
-        const uFrom = cursor.current.uni ?? maxB(uA.block - 1_800n, BigInt(h.deployBlock));
+        const bFrom = cursor.current.base ?? maxB(bA.block - 72_000n, BigInt(o.deployBlock));
+        const uFrom = cursor.current.uni ?? maxB(uA.block - 14_400n, BigInt(h.deployBlock));
         const history = Promise.all([
           logsChunked((a, b) => base.getLogs({ address: o.poolManager as `0x${string}`, event: swapEvent, args: { id: o.poolId }, fromBlock: a, toBlock: b }), bFrom, bA.block),
           logsChunked(
@@ -189,7 +189,7 @@ export function useLive(enabled: boolean, pollMs = 3000): LiveState {
           loops.push(...newLoops);
         }
 
-        const trim = <T extends { t: number }>(xs: T[]) => xs.filter((x) => x.t > Date.now() - 45 * 60_000);
+        const trim = <T extends { t: number }>(xs: T[]) => xs.filter((x) => x.t > Date.now() - 4 * 3600_000);
         const now = Math.floor(Date.now() / 1000);
         acc.current = {
           status: "live",

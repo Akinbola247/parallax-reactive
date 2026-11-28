@@ -158,3 +158,17 @@ export function arg(name: string, fallback?: string): string | undefined {
   if (i >= 0) return "true";
   return fallback;
 }
+
+/** Retries reads against load-balanced public RPCs whose nodes can lag the head. */
+export async function retry<T>(fn: () => Promise<T>, tries = 30, delayMs = 250): Promise<T> {
+  let last: unknown;
+  for (let i = 0; i < tries; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      last = e;
+      await sleep(delayMs);
+    }
+  }
+  throw last;
+}

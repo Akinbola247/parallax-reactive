@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { SiteHeader, SiteFooter } from "@/components/SiteHeader";
 
 const grotesk = Inter_Tight({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-grotesk", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono-face", display: "swap" });
@@ -10,7 +11,7 @@ const site = process.env.NEXT_PUBLIC_SITE_URL || "https://akinbola247.github.io/
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.endsWith("/") ? site : site + "/"),
-  title: "Parallax: cross-chain LVR shield for Uniswap v4",
+  title: { default: "Parallax: cross-chain LVR shield for Uniswap v4", template: "%s · Parallax" },
   description:
     "A Uniswap v4 hook on Unichain Sepolia that learns the Base Sepolia price through Reactive Network and charges stale-price arbitrage the difference, so LPs keep it.",
   openGraph: {
@@ -32,7 +33,14 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${grotesk.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <a href="#main" className="sr-only">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

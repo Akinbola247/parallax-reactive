@@ -1,16 +1,16 @@
 {
   "meta": {
-    "mode": "fork",
-    "label": "arb",
-    "startedAt": "2026-11-27T18:48:09.628Z",
+    "mode": "testnet",
+    "label": "latency",
+    "startedAt": "2026-11-27T19:25:09.133Z",
     "pollMs": 100,
-    "withArb": true,
+    "withArb": false,
     "reactionMs": 0,
     "deployments": {
       "origin": {
         "baseIsCurrency0": false,
         "chainId": 84532,
-        "deployBlock": 64413456,
+        "deployBlock": 64426828,
         "fee": 500,
         "pETH": "0xd1Ec9252ABcB844437086F82282E1193B2a9A9bB",
         "pUSD": "0x4Aa5cb072f836ed0Bc7fb69E2861F13862B7Ba6b",
@@ -20,7 +20,7 @@
       },
       "reactive": {
         "chainId": 5318007,
-        "deployBlock": 9396621,
+        "deployBlock": 9399105,
         "diamond": "0x259195A8490e2738f50f48181e577C5Bb8B3E4cd",
         "diamondCutFacet": "0xd1Ec9252ABcB844437086F82282E1193B2a9A9bB",
         "diamondLoupeFacet": "0x4Aa5cb072f836ed0Bc7fb69E2861F13862B7Ba6b",
@@ -36,7 +36,7 @@
         "chainId": 1301,
         "controlPoolId": "0xcd0592925d670f632888dd2aa03d473c07e5e30fbc7d5640043e1dc15711768b",
         "controlTickSpacing": 10,
-        "deployBlock": 68952130,
+        "deployBlock": 68954870,
         "diamondCutFacet": "0x259195A8490e2738f50f48181e577C5Bb8B3E4cd",
         "diamondLoupeFacet": "0x7D9b9b5AA69CE7072479e70d7e678304A9285F92",
         "hook": "0xa89cE82274b7Cdd6408478803Afc9A10FAff9080",
@@ -58,902 +58,1362 @@
     {
       "i": 0,
       "dir": "up",
-      "ticks": 284,
-      "fromTick": 80435,
+      "ticks": 139,
+      "fromTick": 80319,
       "origin": {
-        "hash": "0x1046eb7a08c74c43599ab54051af38685f116e7a567b7bd2fda9ce25eef339af",
-        "submittedAt": 1795805289773,
-        "sentAt": 1795805289798,
-        "block": 64413476,
-        "txIndex": 0,
-        "timestamp": 1795805289,
-        "timestampMs": 1795805289000,
-        "seenAt": 1795805289805
+        "hash": "0xd97bda52af9c1c39f7c54924c84bb6deb0bffe121f1a5c902ab9706684cc3716",
+        "submittedAt": 1795807512092,
+        "sentAt": 1795807512930,
+        "block": 64428224,
+        "txIndex": 3,
+        "timestamp": 1795807513,
+        "timestampMs": 1795807513600,
+        "seenAt": 1795807513147
       },
       "reactive": {
-        "hash": "0x6c0c6331de72dcb61b72f343ebcfbed22ca0da43e88cb28dde3e3f69fb3e969c",
-        "block": 9396636,
-        "txIndex": 0,
-        "timestamp": 1795805289,
-        "seenAt": 1795805291398,
-        "seq": 5,
-        "tick": 80719
+        "hash": "0x4aa273530344b3c5f3ecff999413cfa767fd2c71c490a55509f800103d4a46a2",
+        "block": 9399335,
+        "txIndex": 1,
+        "timestamp": 1795807513,
+        "seenAt": 1795807515108,
+        "seq": 2,
+        "tick": 80458
       },
       "destination": {
-        "hash": "0xda01a4b2c8bee8144403f1020ad2e92528903bd57f5952d01d4100685a803402",
-        "block": 68952170,
-        "txIndex": 0,
-        "timestamp": 1795805289,
-        "seenAt": 1795805291398,
-        "onchainLoopMs": 698400
+        "hash": "0xe3117bf163582e054e2853b346a14bb60b831ef83b7a3584d4e26a69c60a2ea5",
+        "block": 68955088,
+        "txIndex": 1,
+        "timestamp": 1795807516,
+        "seenAt": 1795807517677,
+        "onchainLoopMs": 2400
       },
-      "toTick": 80719,
-      "arbs": [
-        {
-          "pool": "control",
-          "hash": "0x570ce08812d536df580a6b9c00214194ba7605e6ae068d1583c48d44632b2903",
-          "decidedAt": 1795805289825,
-          "sentAt": 1795805289841,
-          "refTick": 80719,
-          "poolTickBefore": 80430,
-          "gapTicks": 289,
-          "previewFeePips": 500,
-          "targetTick": 80714,
-          "block": 68952168,
-          "txIndex": 0,
-          "timestamp": 1795805287,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": 1.3845280035255598,
-          "quoteDelta": -4370.604385193723,
-          "pnlQuote": 62.50150730468431
-        },
-        {
-          "pool": "shielded",
-          "hash": "0x0c16743d1fde6f672de4cc9e098287d2f39087d59772440ea3f80cea2a29a557",
-          "decidedAt": 1795805289826,
-          "sentAt": 1795805289842,
-          "refTick": 80719,
-          "poolTickBefore": 80430,
-          "gapTicks": 289,
-          "previewFeePips": 500,
-          "targetTick": 80714,
-          "block": 68952169,
-          "txIndex": 0,
-          "timestamp": 1795805287,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": 1.3845280035255598,
-          "quoteDelta": -4370.604385193723,
-          "pnlQuote": 62.50150730468431
-        }
-      ],
-      "postArbs": []
+      "toTick": 80458
     },
     {
       "i": 1,
       "dir": "down",
-      "ticks": 156,
-      "fromTick": 80719,
+      "ticks": 112,
+      "fromTick": 80458,
       "origin": {
-        "hash": "0x85dd7b4ba076a17409a41d7b7b7349b7cd66caa2e0f9f57b0d3fdbc7e26ef61d",
-        "submittedAt": 1795805291913,
-        "sentAt": 1795805291923,
-        "block": 64413477,
-        "txIndex": 0,
-        "timestamp": 1795805291,
-        "timestampMs": 1795805291000,
-        "seenAt": 1795805291924
+        "hash": "0xf8e35fbea6d61dccb95345f32b311f5eb5a1b4a1777b56c95539622cedc83a30",
+        "submittedAt": 1795807523936,
+        "sentAt": 1795807524687,
+        "block": 64428283,
+        "txIndex": 2,
+        "timestamp": 1795807525,
+        "timestampMs": 1795807525400,
+        "seenAt": 1795807524981
       },
       "reactive": {
-        "hash": "0x5aa433fa8a9e6588796e45201b1449846cee1994d1816d9c2ac09ab7d0afe4df",
-        "block": 9396637,
-        "txIndex": 0,
-        "timestamp": 1795805293,
-        "seenAt": 1795805295378,
-        "seq": 6,
-        "tick": 80563
+        "hash": "0xba4beaec6a87c9971ecb95f858194832db608127057de4b36cd5a0d114b86445",
+        "block": 9399346,
+        "txIndex": 1,
+        "timestamp": 1795807525,
+        "seenAt": 1795807526750,
+        "seq": 3,
+        "tick": 80346
       },
       "destination": {
-        "hash": "0xe665e533b912a5ec79d92a2d43a3cd05359fb40c6a1dcdfdd52a47bf1f7fa907",
-        "block": 68952173,
-        "txIndex": 0,
-        "timestamp": 1795805293,
-        "seenAt": 1795805295483,
-        "onchainLoopMs": 702200
+        "hash": "0x2152b25c2840ce08d2110b171df7df1a0390032ffee5766f8f6c75da32d75009",
+        "block": 68955100,
+        "txIndex": 1,
+        "timestamp": 1795807528,
+        "seenAt": 1795807529439,
+        "onchainLoopMs": 2600
       },
-      "toTick": 80563,
-      "arbs": [
-        {
-          "pool": "control",
-          "hash": "0x57cc1b83b775b1cf26c27a6ec11661fa7e22fdf42a1427e0d6029961b9783695",
-          "decidedAt": 1795805291935,
-          "sentAt": 1795805291947,
-          "refTick": 80563,
-          "poolTickBefore": 80714,
-          "gapTicks": -151,
-          "previewFeePips": 500,
-          "targetTick": 80568,
-          "block": 68952171,
-          "txIndex": 0,
-          "timestamp": 1795805289,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": -0.7096636101988827,
-          "quoteDelta": 2253.483425642881,
-          "pnlQuote": 16.389378644620592
-        },
-        {
-          "pool": "shielded",
-          "hash": "0xf49293a1e7a106bc5c1fa845f3e3ff0bc8fadef9be3a81f06f9c67a29c2dd0a8",
-          "decidedAt": 1795805291938,
-          "sentAt": 1795805291948,
-          "refTick": 80563,
-          "poolTickBefore": 80714,
-          "gapTicks": -151,
-          "previewFeePips": 500,
-          "targetTick": 80568,
-          "block": 68952172,
-          "txIndex": 0,
-          "timestamp": 1795805289,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": -0.7096636101988827,
-          "quoteDelta": 2253.483425642881,
-          "pnlQuote": 16.389378644620592
-        }
-      ],
-      "postArbs": []
+      "toTick": 80346
     },
     {
       "i": 2,
       "dir": "up",
-      "ticks": 251,
-      "fromTick": 80563,
+      "ticks": 283,
+      "fromTick": 80346,
       "origin": {
-        "hash": "0x5d37a97511cb32d502d89d78fc64caa2046e4aca8f1af0c35fd2ab588be69ccc",
-        "submittedAt": 1795805295998,
-        "sentAt": 1795805296006,
-        "block": 64413478,
-        "txIndex": 0,
-        "timestamp": 1795805296,
-        "timestampMs": 1795805296000,
-        "seenAt": 1795805296007
+        "hash": "0x18198be7c2b90dfa7128a03c391df8188dd42f4cf5ed739b61c566b5d99306bb",
+        "submittedAt": 1795807535755,
+        "sentAt": 1795807536520,
+        "block": 64428342,
+        "txIndex": 3,
+        "timestamp": 1795807537,
+        "timestampMs": 1795807537200,
+        "seenAt": 1795807536738
       },
       "reactive": {
-        "hash": "0xc05d8d534999d3c4d36f98f82b5578b18ffc0222324e07bf4e0119b102da8296",
-        "block": 9396638,
-        "txIndex": 0,
-        "timestamp": 1795805297,
-        "seenAt": 1795805299462,
-        "seq": 7,
-        "tick": 80814
+        "hash": "0x43413137be9eecbbca9cc5a8d22778781d2dd2b7f791517a8f6c571f69880fcd",
+        "block": 9399356,
+        "txIndex": 1,
+        "timestamp": 1795807536,
+        "seenAt": 1795807538686,
+        "seq": 4,
+        "tick": 80629
       },
       "destination": {
-        "hash": "0x4c3c3f3fe3214acf9d75e0844f2cacea50feedd0395b95400fceb68070f2b0a5",
-        "block": 68952176,
-        "txIndex": 0,
-        "timestamp": 1795805297,
-        "seenAt": 1795805299462,
-        "onchainLoopMs": 706000
+        "hash": "0x4922095530b3ea48e4c9074d51a68efac1895190b291f342d87b0449aff3d170",
+        "block": 68955111,
+        "txIndex": 1,
+        "timestamp": 1795807539,
+        "seenAt": 1795807540262,
+        "onchainLoopMs": 1800
       },
-      "toTick": 80814,
-      "arbs": [
-        {
-          "pool": "control",
-          "hash": "0x5fe2340db886885f067ef04c7e0a1a4bbbcf77cc56de7e24803b809ee5b9e5ae",
-          "decidedAt": 1795805296017,
-          "sentAt": 1795805296030,
-          "refTick": 80814,
-          "poolTickBefore": 80568,
-          "gapTicks": 246,
-          "previewFeePips": 500,
-          "targetTick": 80809,
-          "block": 68952174,
-          "txIndex": 0,
-          "timestamp": 1795805294,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": 1.1680724657908996,
-          "quoteDelta": -3730.515230298261,
-          "pnlQuote": 45.221798509844575
-        },
-        {
-          "pool": "shielded",
-          "hash": "0x3748c341b318d08eaca777da5a957f844aa46d5d19cd31bc7c118e2c1869d649",
-          "decidedAt": 1795805296020,
-          "sentAt": 1795805296031,
-          "refTick": 80814,
-          "poolTickBefore": 80568,
-          "gapTicks": 246,
-          "previewFeePips": 500,
-          "targetTick": 80809,
-          "block": 68952175,
-          "txIndex": 0,
-          "timestamp": 1795805294,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": 1.1680724657908996,
-          "quoteDelta": -3730.515230298261,
-          "pnlQuote": 45.221798509844575
-        }
-      ],
-      "postArbs": []
+      "toTick": 80629
     },
     {
       "i": 3,
       "dir": "down",
-      "ticks": 215,
-      "fromTick": 80814,
+      "ticks": 298,
+      "fromTick": 80629,
       "origin": {
-        "hash": "0xfa21cf7ebdb854ead60dbd265410d35430dc9a02a3025c6e11971eee798d6f82",
-        "submittedAt": 1795805299976,
-        "sentAt": 1795805299983,
-        "block": 64413479,
-        "txIndex": 0,
-        "timestamp": 1795805299,
-        "timestampMs": 1795805299000,
-        "seenAt": 1795805299984
+        "hash": "0xe7182fd4199862d20adfb12ddea8cd781109a9fe943de5762215718d38a47620",
+        "submittedAt": 1795807546679,
+        "sentAt": 1795807547524,
+        "block": 64428397,
+        "txIndex": 4,
+        "timestamp": 1795807548,
+        "timestampMs": 1795807548200,
+        "seenAt": 1795807547738
       },
       "reactive": {
-        "hash": "0xb1f27427b14284a78921db00eb032b7bbd024cb6af37edae749145c0d52d9d2b",
-        "block": 9396639,
-        "txIndex": 0,
-        "timestamp": 1795805301,
-        "seenAt": 1795805303545,
-        "seq": 8,
-        "tick": 80599
+        "hash": "0x6c12c4e5db3e904e3c54d23550f92d605a9cffa9390cb980d091894708fd19a2",
+        "block": 9399366,
+        "txIndex": 1,
+        "timestamp": 1795807547,
+        "seenAt": 1795807549485,
+        "seq": 5,
+        "tick": 80331
       },
       "destination": {
-        "hash": "0x435f8966ca9715290ec827ba243ca0c95d7efefca09f9c18a75f965b8bdc4ddb",
-        "block": 68952179,
-        "txIndex": 0,
-        "timestamp": 1795805301,
-        "seenAt": 1795805303545,
-        "onchainLoopMs": 709800
+        "hash": "0xb82c6cfbc22bf30199a61d107cfe0e6945f32e353a533d9bbe4f732a76e69cd2",
+        "block": 68955122,
+        "txIndex": 1,
+        "timestamp": 1795807550,
+        "seenAt": 1795807551782,
+        "onchainLoopMs": 1800
       },
-      "toTick": 80599,
-      "arbs": [
-        {
-          "pool": "shielded",
-          "hash": "0xa4dabf1f638aec24cbb769ce5a37b0c9e9009ab3fecc2a9f271b124eb0902f6c",
-          "decidedAt": 1795805299994,
-          "sentAt": 1795805300005,
-          "refTick": 80599,
-          "poolTickBefore": 80809,
-          "gapTicks": -210,
-          "previewFeePips": 500,
-          "targetTick": 80604,
-          "block": 68952177,
-          "txIndex": 0,
-          "timestamp": 1795805298,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": -0.9931897639465073,
-          "quoteDelta": 3174.523552372364,
-          "pnlQuote": 32.37059134033143
-        },
-        {
-          "pool": "control",
-          "hash": "0x615f96d7a42e5953a4fe02b233a106842cc51475fd09d11eb1efb9fd8d690a13",
-          "decidedAt": 1795805299995,
-          "sentAt": 1795805300005,
-          "refTick": 80599,
-          "poolTickBefore": 80809,
-          "gapTicks": -210,
-          "previewFeePips": 500,
-          "targetTick": 80604,
-          "block": 68952178,
-          "txIndex": 0,
-          "timestamp": 1795805298,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": -0.9931897639465073,
-          "quoteDelta": 3174.523552372364,
-          "pnlQuote": 32.37059134033143
-        }
-      ],
-      "postArbs": []
+      "toTick": 80331
     },
     {
       "i": 4,
       "dir": "up",
-      "ticks": 81,
-      "fromTick": 80599,
+      "ticks": 158,
+      "fromTick": 80331,
       "origin": {
-        "hash": "0xcbc3dcdb200bd4fc74356f98490deaa8d9ac942d8a11aef840e3e2acdce94e7a",
-        "submittedAt": 1795805304059,
-        "sentAt": 1795805304067,
-        "block": 64413480,
-        "txIndex": 0,
-        "timestamp": 1795805304,
-        "timestampMs": 1795805304000,
-        "seenAt": 1795805304068
+        "hash": "0x0fb692a9d30e958adbc256f6df05b4a615631e58ad632ca5dd317c72eacfcc48",
+        "submittedAt": 1795807558101,
+        "sentAt": 1795807559056,
+        "block": 64428455,
+        "txIndex": 2,
+        "timestamp": 1795807559,
+        "timestampMs": 1795807559800,
+        "seenAt": 1795807559263
       },
       "reactive": {
-        "hash": "0xc9e3f550ae20dcc7f80ac387cab7e0719d5044c84e290c7c6f9cb3004d26808b",
-        "block": 9396640,
-        "txIndex": 0,
-        "timestamp": 1795805305,
-        "seenAt": 1795805307512,
-        "seq": 9,
-        "tick": 80680
+        "hash": "0x36238fbdf8755375f1e19d1d2f44a45b30a7333f2791f4d1106b38d97991b96e",
+        "block": 9399377,
+        "txIndex": 1,
+        "timestamp": 1795807559,
+        "seenAt": 1795807561154,
+        "seq": 6,
+        "tick": 80489
       },
       "destination": {
-        "hash": "0x639b0bc17229d20f619fc966b05d7535d319e0d4ef46c65f1cbf7d9408a44dd9",
-        "block": 68952182,
-        "txIndex": 0,
-        "timestamp": 1795805305,
-        "seenAt": 1795805307513,
-        "onchainLoopMs": 713600
+        "hash": "0x3aee88c4ef5a30e5b737aee911ca2d9a9a7a572d8985b953f0f4b372e607fe2b",
+        "block": 68955134,
+        "txIndex": 1,
+        "timestamp": 1795807562,
+        "seenAt": 1795807563521,
+        "onchainLoopMs": 2200
       },
-      "toTick": 80680,
-      "arbs": [
-        {
-          "pool": "shielded",
-          "hash": "0x30bcb9698be13e07107498e8828b35894871ec972947fbb9ceb347df506a36e7",
-          "decidedAt": 1795805304077,
-          "sentAt": 1795805304087,
-          "refTick": 80680,
-          "poolTickBefore": 80604,
-          "gapTicks": 76,
-          "previewFeePips": 500,
-          "targetTick": 80675,
-          "block": 68952180,
-          "txIndex": 0,
-          "timestamp": 1795805302,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": 0.3449631158382189,
-          "quoteDelta": -1096.3362042152953,
-          "pnlQuote": 3.8985496372374655
-        },
-        {
-          "pool": "control",
-          "hash": "0xdab1f42b09fc7010c2879105cf2901a5d444ad1d7bdb05c503c9572abee9f489",
-          "decidedAt": 1795805304078,
-          "sentAt": 1795805304087,
-          "refTick": 80680,
-          "poolTickBefore": 80604,
-          "gapTicks": 76,
-          "previewFeePips": 500,
-          "targetTick": 80675,
-          "block": 68952181,
-          "txIndex": 0,
-          "timestamp": 1795805302,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": 0.3449631158382189,
-          "quoteDelta": -1096.3362042152953,
-          "pnlQuote": 3.8985496372374655
-        }
-      ],
-      "postArbs": []
+      "toTick": 80489
     },
     {
       "i": 5,
       "dir": "down",
-      "ticks": 247,
-      "fromTick": 80680,
+      "ticks": 223,
+      "fromTick": 80489,
       "origin": {
-        "hash": "0x32085cfe794e701ad6f16719c34cdec385122e59b1d8d61b3313371c87b38f9f",
-        "submittedAt": 1795805308025,
-        "sentAt": 1795805308031,
-        "block": 64413481,
-        "txIndex": 0,
-        "timestamp": 1795805308,
-        "timestampMs": 1795805308000,
-        "seenAt": 1795805308032
+        "hash": "0xa4010afecf295778814d8dc8f896559a91dd20a70d0ce7b2387d0728bba357d7",
+        "submittedAt": 1795807570066,
+        "sentAt": 1795807570824,
+        "block": 64428514,
+        "txIndex": 4,
+        "timestamp": 1795807571,
+        "timestampMs": 1795807571600,
+        "seenAt": 1795807571120
       },
       "reactive": {
-        "hash": "0xd57fbfefde5d95b6f06b72bf4bcac682f41fc69568a1f2b4853609dbfdb99a3e",
-        "block": 9396641,
-        "txIndex": 0,
-        "timestamp": 1795805309,
-        "seenAt": 1795805311591,
-        "seq": 10,
-        "tick": 80433
+        "hash": "0x2352b23e209a6b2bc79a23f6d7b63fc6f0d2f96d4301591802e97e8a77611867",
+        "block": 9399387,
+        "txIndex": 1,
+        "timestamp": 1795807570,
+        "seenAt": 1795807573065,
+        "seq": 7,
+        "tick": 80266
       },
       "destination": {
-        "hash": "0xe6a0913cba41d97783b1dcac3c202032b2f673bb23169b1995b3331bffdb540a",
-        "block": 68952185,
-        "txIndex": 0,
-        "timestamp": 1795805309,
-        "seenAt": 1795805311592,
-        "onchainLoopMs": 717400
+        "hash": "0xab9f5075548af6e9b6903bbea74283bbf49c7f96a1f255a9e12060140940360e",
+        "block": 68955145,
+        "txIndex": 6,
+        "timestamp": 1795807573,
+        "seenAt": 1795807574506,
+        "onchainLoopMs": 1400
       },
-      "toTick": 80433,
-      "arbs": [
-        {
-          "pool": "shielded",
-          "hash": "0x97041e525a61444af5059884cb45c098eca69fe8ea2601472a242c5a3d40cd29",
-          "decidedAt": 1795805308042,
-          "sentAt": 1795805308055,
-          "refTick": 80433,
-          "poolTickBefore": 80675,
-          "gapTicks": -242,
-          "previewFeePips": 500,
-          "targetTick": 80438,
-          "block": 68952183,
-          "txIndex": 0,
-          "timestamp": 1795805306,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": -1.1568695908566398,
-          "quoteDelta": 3642.643189206904,
-          "pnlQuote": 42.90790170154514
-        },
-        {
-          "pool": "control",
-          "hash": "0x72a360bddc43898222dcb070e1688f3518904427fcc0be0464b7e71df1ea94fd",
-          "decidedAt": 1795805308043,
-          "sentAt": 1795805308056,
-          "refTick": 80433,
-          "poolTickBefore": 80675,
-          "gapTicks": -242,
-          "previewFeePips": 500,
-          "targetTick": 80438,
-          "block": 68952184,
-          "txIndex": 0,
-          "timestamp": 1795805306,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": -1.1568695908566398,
-          "quoteDelta": 3642.643189206904,
-          "pnlQuote": 42.90790170154514
-        }
-      ],
-      "postArbs": []
+      "toTick": 80266
     },
     {
       "i": 6,
       "dir": "up",
-      "ticks": 169,
-      "fromTick": 80433,
+      "ticks": 171,
+      "fromTick": 80266,
       "origin": {
-        "hash": "0x148a098df95df995ddc530186ac1cedf49e7ebd4205caf2b52d9599fb7266f09",
-        "submittedAt": 1795805312109,
-        "sentAt": 1795805312118,
-        "block": 64413482,
-        "txIndex": 0,
-        "timestamp": 1795805312,
-        "timestampMs": 1795805312000,
-        "seenAt": 1795805312119
+        "hash": "0xcc2312218de1566a0d23ddf01e4bdafa45a4ad6c57924e6f1fda66beee495cdd",
+        "submittedAt": 1795807580793,
+        "sentAt": 1795807581603,
+        "block": 64428568,
+        "txIndex": 2,
+        "timestamp": 1795807582,
+        "timestampMs": 1795807582400,
+        "seenAt": 1795807581811
       },
       "reactive": {
-        "hash": "0x651e2fe99b1be220bccf94b17a308f901eccab61d4aa6978c8c37e2425bcc16c",
-        "block": 9396642,
-        "txIndex": 0,
-        "timestamp": 1795805313,
-        "seenAt": 1795805315615,
-        "seq": 11,
-        "tick": 80602
+        "hash": "0x848822d4f9578ec0512990ffc7a941dfdf307c18b504ae1221e242172003ecd7",
+        "block": 9399397,
+        "txIndex": 1,
+        "timestamp": 1795807581,
+        "seenAt": 1795807583514,
+        "seq": 8,
+        "tick": 80437
       },
       "destination": {
-        "hash": "0x572412d773166a64a7f8426dc4814499d61abf0b0d2e5b618a5cbc7453b0a63c",
-        "block": 68952188,
-        "txIndex": 0,
-        "timestamp": 1795805313,
-        "seenAt": 1795805315616,
-        "onchainLoopMs": 721200
+        "hash": "0x5fde68e751caea7b34f4b9c47a7a22cd77a7eadc0d5527199aef73201ee76fe5",
+        "block": 68955156,
+        "txIndex": 1,
+        "timestamp": 1795807584,
+        "seenAt": 1795807585671,
+        "onchainLoopMs": 1600
       },
-      "toTick": 80602,
-      "arbs": [
-        {
-          "pool": "shielded",
-          "hash": "0x6c993ea237700bb4d8cf0107b3175a916dbb3df5ae5700a3cba700b4651737da",
-          "decidedAt": 1795805312131,
-          "sentAt": 1795805312143,
-          "refTick": 80602,
-          "poolTickBefore": 80438,
-          "gapTicks": 164,
-          "previewFeePips": 500,
-          "targetTick": 80597,
-          "block": 68952186,
-          "txIndex": 0,
-          "timestamp": 1795805310,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": 0.777251228140365,
-          "quoteDelta": -2440.250347463303,
-          "pnlQuote": 19.475963250778022
-        },
-        {
-          "pool": "control",
-          "hash": "0x97a0f46a461b784bbd4ed135eaa6418647e0a7897ebecfc6502e2346bcd47e35",
-          "decidedAt": 1795805312132,
-          "sentAt": 1795805312144,
-          "refTick": 80602,
-          "poolTickBefore": 80438,
-          "gapTicks": 164,
-          "previewFeePips": 500,
-          "targetTick": 80597,
-          "block": 68952187,
-          "txIndex": 0,
-          "timestamp": 1795805310,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": 0.777251228140365,
-          "quoteDelta": -2440.250347463303,
-          "pnlQuote": 19.475963250778022
-        }
-      ],
-      "postArbs": []
+      "toTick": 80437
     },
     {
       "i": 7,
       "dir": "down",
-      "ticks": 216,
-      "fromTick": 80602,
+      "ticks": 228,
+      "fromTick": 80437,
       "origin": {
-        "hash": "0xe853d74a8f317a80788aeaf1f17da474cde22d54d482549cd2d5d358df0a7da4",
-        "submittedAt": 1795805316129,
-        "sentAt": 1795805316138,
-        "block": 64413483,
-        "txIndex": 0,
-        "timestamp": 1795805316,
-        "timestampMs": 1795805316000,
-        "seenAt": 1795805316139
+        "hash": "0xa34cd1af5ff3c830de1945923494455ec90635890fc48a9368b5c2e5e32ccfd5",
+        "submittedAt": 1795807591778,
+        "sentAt": 1795807592613,
+        "block": 64428622,
+        "txIndex": 4,
+        "timestamp": 1795807593,
+        "timestampMs": 1795807593200,
+        "seenAt": 1795807592822
       },
       "reactive": {
-        "hash": "0x3155396950869efdeaa35f4c41e448ed8df91495ab5367ebd0b839b8cef84d50",
-        "block": 9396643,
-        "txIndex": 0,
-        "timestamp": 1795805317,
-        "seenAt": 1795805319698,
-        "seq": 12,
-        "tick": 80386
+        "hash": "0x089875d3906091714b14f6bde74edb57846aadd6f91b0d4e9097ece5f7428e46",
+        "block": 9399407,
+        "txIndex": 1,
+        "timestamp": 1795807592,
+        "seenAt": 1795807594575,
+        "seq": 9,
+        "tick": 80209
       },
       "destination": {
-        "hash": "0xd2b0586d264728417743f151e200216792d664ce759c86ad18126e86b8e286b4",
-        "block": 68952191,
-        "txIndex": 0,
-        "timestamp": 1795805317,
-        "seenAt": 1795805319698,
-        "onchainLoopMs": 725000
+        "hash": "0x579a15d4d5e607b484c9ec8c751a054f583b5d6bf936c630bb2210c9212da153",
+        "block": 68955167,
+        "txIndex": 1,
+        "timestamp": 1795807595,
+        "seenAt": 1795807596875,
+        "onchainLoopMs": 1800
       },
-      "toTick": 80386,
-      "arbs": [
-        {
-          "pool": "shielded",
-          "hash": "0xe76967e1ccd483b01b16c54ce2e5bdeeeb4aafc244d767c3aa110aa9e15af0e6",
-          "decidedAt": 1795805316151,
-          "sentAt": 1795805316165,
-          "refTick": 80386,
-          "poolTickBefore": 80597,
-          "gapTicks": -211,
-          "previewFeePips": 500,
-          "targetTick": 80391,
-          "block": 68952189,
-          "txIndex": 0,
-          "timestamp": 1795805314,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": -1.0086947513817273,
-          "quoteDelta": 3156.296423979444,
-          "pnlQuote": 32.34092332792625
-        },
-        {
-          "pool": "control",
-          "hash": "0x0fdb1aa534bc2ad775eda45cad09f9ac935907797a870cd6c970bf0a1543e432",
-          "decidedAt": 1795805316158,
-          "sentAt": 1795805316165,
-          "refTick": 80386,
-          "poolTickBefore": 80597,
-          "gapTicks": -211,
-          "previewFeePips": 500,
-          "targetTick": 80391,
-          "block": 68952190,
-          "txIndex": 0,
-          "timestamp": 1795805314,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": -1.0086947513817273,
-          "quoteDelta": 3156.296423979444,
-          "pnlQuote": 32.34092332792625
-        }
-      ],
-      "postArbs": []
+      "toTick": 80209
     },
     {
       "i": 8,
       "dir": "up",
-      "ticks": 94,
-      "fromTick": 80386,
+      "ticks": 266,
+      "fromTick": 80209,
       "origin": {
-        "hash": "0xc96765813c5c446cc9f886c694c25637c692f27518c1cb8e483c930633cff037",
-        "submittedAt": 1795805320211,
-        "sentAt": 1795805320217,
-        "block": 64413484,
-        "txIndex": 0,
-        "timestamp": 1795805320,
-        "timestampMs": 1795805320000,
-        "seenAt": 1795805320218
+        "hash": "0xf8a28411824f0be7254680b357031df7b209a7ba754f7bb48225472e0651a551",
+        "submittedAt": 1795807603624,
+        "sentAt": 1795807604673,
+        "block": 64428683,
+        "txIndex": 2,
+        "timestamp": 1795807605,
+        "timestampMs": 1795807605400,
+        "seenAt": 1795807604892
       },
       "reactive": {
-        "hash": "0x7d50cd3187f44f0a23cf1215373b6df9a800b89100aa57ec3800ff20f2ed50b6",
-        "block": 9396644,
-        "txIndex": 0,
-        "timestamp": 1795805321,
-        "seenAt": 1795805323670,
-        "seq": 13,
-        "tick": 80480
+        "hash": "0x449752e76573dc8a56845bd5fb87ecbabec3e73a8c4df762168b05759e810c9a",
+        "block": 9399418,
+        "txIndex": 1,
+        "timestamp": 1795807604,
+        "seenAt": 1795807606778,
+        "seq": 10,
+        "tick": 80475
       },
       "destination": {
-        "hash": "0xf6fcac91f5018b4aa185417a341c12f38de567a7fa3c44632b26d637558c81a6",
-        "block": 68952194,
-        "txIndex": 0,
-        "timestamp": 1795805321,
-        "seenAt": 1795805323671,
-        "onchainLoopMs": 728800
+        "hash": "0x1d5e1bf8f1fe02b7110213e5b2f7fe8b18873454866f4b8da9381f4085773c4b",
+        "block": 68955179,
+        "txIndex": 1,
+        "timestamp": 1795807607,
+        "seenAt": 1795807608919,
+        "onchainLoopMs": 1600
       },
-      "toTick": 80480,
-      "arbs": [
-        {
-          "pool": "control",
-          "hash": "0x9c9a8d406dfa82f02cd690950a36a3f52e2447920ebe8982284fe77dabeafba6",
-          "decidedAt": 1795805320228,
-          "sentAt": 1795805320237,
-          "refTick": 80480,
-          "poolTickBefore": 80391,
-          "gapTicks": 89,
-          "previewFeePips": 500,
-          "targetTick": 80475,
-          "block": 68952192,
-          "txIndex": 0,
-          "timestamp": 1795805318,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": 0.4123609739695233,
-          "quoteDelta": -1283.7513643579334,
-          "pnlQuote": 5.402630156329906
-        },
-        {
-          "pool": "shielded",
-          "hash": "0x5064313e0510653b4d32dfa6ef4a75ce11677a433b95cec3b9f7e3c45e6c9235",
-          "decidedAt": 1795805320229,
-          "sentAt": 1795805320237,
-          "refTick": 80480,
-          "poolTickBefore": 80391,
-          "gapTicks": 89,
-          "previewFeePips": 500,
-          "targetTick": 80475,
-          "block": 68952193,
-          "txIndex": 0,
-          "timestamp": 1795805318,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": 0.4123609739695233,
-          "quoteDelta": -1283.7513643579334,
-          "pnlQuote": 5.402630156329906
-        }
-      ],
-      "postArbs": []
+      "toTick": 80475
     },
     {
       "i": 9,
       "dir": "down",
-      "ticks": 273,
-      "fromTick": 80480,
+      "ticks": 241,
+      "fromTick": 80475,
       "origin": {
-        "hash": "0x0e49e6cde4a21c09303a1bd1d0da6b9bb076092dc75ae9d17462f4ad2f51f86c",
-        "submittedAt": 1795805324185,
-        "sentAt": 1795805324193,
-        "block": 64413485,
-        "txIndex": 0,
-        "timestamp": 1795805324,
-        "timestampMs": 1795805324000,
-        "seenAt": 1795805324195
+        "hash": "0xd2848972e5c8af1df61efbb6360b59f8bb9a1f1d6fe801aa500e53e419298c53",
+        "submittedAt": 1795807615188,
+        "sentAt": 1795807615992,
+        "block": 64428740,
+        "txIndex": 2,
+        "timestamp": 1795807616,
+        "timestampMs": 1795807616800,
+        "seenAt": 1795807616209
       },
       "reactive": {
-        "hash": "0xb2089a5359fc4ecef0f2d6ea7d6c67c0c2477e3791a10ab6954b3a16adf86c8e",
-        "block": 9396645,
-        "txIndex": 0,
-        "timestamp": 1795805325,
-        "seenAt": 1795805327748,
-        "seq": 14,
-        "tick": 80207
+        "hash": "0x5261a311f66853698dc42f7e10b57fa188761fbc8c1349a42a0d654f31eef38a",
+        "block": 9399429,
+        "txIndex": 1,
+        "timestamp": 1795807616,
+        "seenAt": 1795807617886,
+        "seq": 11,
+        "tick": 80234
       },
       "destination": {
-        "hash": "0xb8425caed1972fb60d2ca65144736c6d1a3a5443e5375fc9164b896794502a9d",
-        "block": 68952197,
-        "txIndex": 0,
-        "timestamp": 1795805325,
-        "seenAt": 1795805327748,
-        "onchainLoopMs": 732600
+        "hash": "0x181664ff86bdfa38c176444a3e43cd397883ec09134cf3d1f275145f10740640",
+        "block": 68955191,
+        "txIndex": 2,
+        "timestamp": 1795807619,
+        "seenAt": 1795807620650,
+        "onchainLoopMs": 2200
       },
-      "toTick": 80207,
-      "arbs": [
-        {
-          "pool": "shielded",
-          "hash": "0x961f29b8ae70795b630f62b98c20a52c52a56ce7e04c4faf244b83b60ed73f8a",
-          "decidedAt": 1795805324205,
-          "sentAt": 1795805324216,
-          "refTick": 80207,
-          "poolTickBefore": 80475,
-          "gapTicks": -268,
-          "previewFeePips": 500,
-          "targetTick": 80212,
-          "block": 68952195,
-          "txIndex": 0,
-          "timestamp": 1795805322,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": -1.2975299793856416,
-          "quoteDelta": 3999.4439803491923,
-          "pnlQuote": 52.24521484292018
-        },
-        {
-          "pool": "control",
-          "hash": "0x7d5758545aaa00e589cd25335e9969fe50ea6ab2837118da0b9c3e015ffd372a",
-          "decidedAt": 1795805324206,
-          "sentAt": 1795805324216,
-          "refTick": 80207,
-          "poolTickBefore": 80475,
-          "gapTicks": -268,
-          "previewFeePips": 500,
-          "targetTick": 80212,
-          "block": 68952196,
-          "txIndex": 0,
-          "timestamp": 1795805322,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": -1.2975299793856416,
-          "quoteDelta": 3999.4439803491923,
-          "pnlQuote": 52.24521484292018
-        }
-      ],
-      "postArbs": []
+      "toTick": 80234
     },
     {
       "i": 10,
       "dir": "up",
-      "ticks": 271,
-      "fromTick": 80207,
+      "ticks": 120,
+      "fromTick": 80234,
       "origin": {
-        "hash": "0xd24b0a04ead3f1a1ec03538a5d2134ec6bdb82a2f6a531c53efa9edce6820db3",
-        "submittedAt": 1795805328262,
-        "sentAt": 1795805328268,
-        "block": 64413486,
-        "txIndex": 0,
-        "timestamp": 1795805328,
-        "timestampMs": 1795805328000,
-        "seenAt": 1795805328268
+        "hash": "0x2ef4e5b3da5eec20d4bbf0aa4cab08c22c924aec0563adaed450bc397357226e",
+        "submittedAt": 1795807626928,
+        "sentAt": 1795807627738,
+        "block": 64428798,
+        "txIndex": 4,
+        "timestamp": 1795807628,
+        "timestampMs": 1795807628400,
+        "seenAt": 1795807627945
       },
       "reactive": {
-        "hash": "0xb286c14a82418a0769da80d439b11ed1a26721e30de88d630306847324397111",
-        "block": 9396646,
-        "txIndex": 0,
-        "timestamp": 1795805329,
-        "seenAt": 1795805331817,
-        "seq": 15,
-        "tick": 80478
+        "hash": "0x1ca4a02db463479df3bf9dd4409adeadf3e8bd2998f93614dfb6ec0f113c7f96",
+        "block": 9399440,
+        "txIndex": 1,
+        "timestamp": 1795807628,
+        "seenAt": 1795807629662,
+        "seq": 12,
+        "tick": 80354
       },
       "destination": {
-        "hash": "0xc839fa1212f25a9a90f39a7a9d08cfd4227c9b6c24db20b526ba98e5fb7413b0",
-        "block": 68952200,
-        "txIndex": 0,
-        "timestamp": 1795805329,
-        "seenAt": 1795805331818,
-        "onchainLoopMs": 736400
+        "hash": "0x2ee299b9e87833bb8e32ca1acd8b40b1e6d4344db0c74bfabc4ab95d3703cfe0",
+        "block": 68955203,
+        "txIndex": 1,
+        "timestamp": 1795807631,
+        "seenAt": 1795807632338,
+        "onchainLoopMs": 2600
       },
-      "toTick": 80478,
-      "arbs": [
-        {
-          "pool": "shielded",
-          "hash": "0xada4bdaa46ab033d3da134057ce105f6458ef2beb319cd1ce152cfc2a2211bbf",
-          "decidedAt": 1795805328276,
-          "sentAt": 1795805328284,
-          "refTick": 80478,
-          "poolTickBefore": 80212,
-          "gapTicks": 266,
-          "previewFeePips": 500,
-          "targetTick": 80473,
-          "block": 68952198,
-          "txIndex": 0,
-          "timestamp": 1795805326,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": 1.287083208692657,
-          "quoteDelta": -3970.816496115998,
-          "pnlQuote": 52.15552247237338
-        },
-        {
-          "pool": "control",
-          "hash": "0xc6c2a4805e522703c951336581e6a983ffaeb6e67870e0816834f0bafbfccc39",
-          "decidedAt": 1795805328277,
-          "sentAt": 1795805328285,
-          "refTick": 80478,
-          "poolTickBefore": 80212,
-          "gapTicks": 266,
-          "previewFeePips": 500,
-          "targetTick": 80473,
-          "block": 68952199,
-          "txIndex": 0,
-          "timestamp": 1795805326,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": 1.287083208692657,
-          "quoteDelta": -3970.816496115998,
-          "pnlQuote": 52.15552247237338
-        }
-      ],
-      "postArbs": []
+      "toTick": 80354
     },
     {
       "i": 11,
       "dir": "down",
-      "ticks": 241,
-      "fromTick": 80478,
+      "ticks": 192,
+      "fromTick": 80354,
       "origin": {
-        "hash": "0xb689f95225576da6d438f83aee93bcc6ab817dc6d9087836e01c8b187b0d2224",
-        "submittedAt": 1795805332331,
-        "sentAt": 1795805332338,
-        "block": 64413487,
-        "txIndex": 0,
-        "timestamp": 1795805332,
-        "timestampMs": 1795805332000,
-        "seenAt": 1795805332339
+        "hash": "0xc01d7eb8c51a5a78b29c8984c26be8c78b1b9f9589af01e57aa1db236de2f6f3",
+        "submittedAt": 1795807638476,
+        "sentAt": 1795807639276,
+        "block": 64428856,
+        "txIndex": 4,
+        "timestamp": 1795807640,
+        "timestampMs": 1795807640000,
+        "seenAt": 1795807639488
       },
       "reactive": {
-        "hash": "0x5269fdc9e1d0ed41b36fdf81492b3240439d2e5fc47361ff93611324e3eda896",
-        "block": 9396647,
-        "txIndex": 0,
-        "timestamp": 1795805333,
-        "seenAt": 1795805335881,
+        "hash": "0xa223cd0184004bc99970d9408867ca519381cfde69af61874b21719a0dcde558",
+        "block": 9399450,
+        "txIndex": 1,
+        "timestamp": 1795807639,
+        "seenAt": 1795807641371,
+        "seq": 13,
+        "tick": 80162
+      },
+      "destination": {
+        "hash": "0x8f6babb40714aee763de9249d067d1b76647aae5d4ccf477e7320b4136f3bd90",
+        "block": 68955213,
+        "txIndex": 5,
+        "timestamp": 1795807641,
+        "seenAt": 1795807642818,
+        "onchainLoopMs": 1000
+      },
+      "toTick": 80162
+    },
+    {
+      "i": 12,
+      "dir": "up",
+      "ticks": 213,
+      "fromTick": 80162,
+      "origin": {
+        "hash": "0x4f77898073f8e2ec2acfeb4c1191dcaeb58b0a9cc5496f010b30d383b2079cfc",
+        "submittedAt": 1795807649439,
+        "sentAt": 1795807650283,
+        "block": 64428911,
+        "txIndex": 5,
+        "timestamp": 1795807651,
+        "timestampMs": 1795807651000,
+        "seenAt": 1795807650489
+      },
+      "reactive": {
+        "hash": "0x5073c42e3978b8329f8797c85a227daf7f8af759f9b27e699c3b7e5ea7093168",
+        "block": 9399461,
+        "txIndex": 1,
+        "timestamp": 1795807651,
+        "seenAt": 1795807652381,
+        "seq": 14,
+        "tick": 80375
+      },
+      "destination": {
+        "hash": "0xec75a031227c59377dcb84f2d6c3915804bd75195b9e7f2aed814f5acd26805f",
+        "block": 68955225,
+        "txIndex": 1,
+        "timestamp": 1795807653,
+        "seenAt": 1795807655001,
+        "onchainLoopMs": 2000
+      },
+      "toTick": 80375
+    },
+    {
+      "i": 13,
+      "dir": "down",
+      "ticks": 104,
+      "fromTick": 80375,
+      "origin": {
+        "hash": "0x72d5b454ed5828d57554036b42921c0c6d0484ba85a360dca9351ec0b912fc26",
+        "submittedAt": 1795807661727,
+        "sentAt": 1795807662626,
+        "block": 64428973,
+        "txIndex": 3,
+        "timestamp": 1795807663,
+        "timestampMs": 1795807663400,
+        "seenAt": 1795807662866
+      },
+      "reactive": {
+        "hash": "0xd4b32666a38fc1ba301563b6bade4271cd1afe426acd33e536e0d1bbf9ede82f",
+        "block": 9399472,
+        "txIndex": 1,
+        "timestamp": 1795807662,
+        "seenAt": 1795807664848,
+        "seq": 15,
+        "tick": 80271
+      },
+      "destination": {
+        "hash": "0x187bbb7fcd78ddad1745f69d62c250f61385d969773dccb1a02a815d6cf383c3",
+        "block": 68955237,
+        "txIndex": 1,
+        "timestamp": 1795807665,
+        "seenAt": 1795807666970,
+        "onchainLoopMs": 1600
+      },
+      "toTick": 80271
+    },
+    {
+      "i": 14,
+      "dir": "up",
+      "ticks": 296,
+      "fromTick": 80271,
+      "origin": {
+        "hash": "0x8cb833d75ca86db8f1ee9d6a725603cf48da88f49d8a5044341d932529a592d4",
+        "submittedAt": 1795807673575,
+        "sentAt": 1795807674628,
+        "block": 64429033,
+        "txIndex": 2,
+        "timestamp": 1795807675,
+        "timestampMs": 1795807675400,
+        "seenAt": 1795807674831
+      },
+      "reactive": {
+        "hash": "0xac12f5f25500842eb75f7befcce39f1e986ac5da3b76733919159f4f9440bd60",
+        "block": 9399484,
+        "txIndex": 1,
+        "timestamp": 1795807675,
+        "seenAt": 1795807677639,
         "seq": 16,
+        "tick": 80567
+      },
+      "destination": {
+        "hash": "0xf189e4c1653ad4a4d5cb3935f720b71438b9b1e935b9b1a34fe6e583230bd01f",
+        "block": 68955250,
+        "txIndex": 1,
+        "timestamp": 1795807678,
+        "seenAt": 1795807679726,
+        "onchainLoopMs": 2600
+      },
+      "toTick": 80567
+    },
+    {
+      "i": 15,
+      "dir": "down",
+      "ticks": 168,
+      "fromTick": 80567,
+      "origin": {
+        "hash": "0x5db7898c599eefecda9fd70c29d9d0ca7f20c8fd287ae1a89330fce194b7b35a",
+        "submittedAt": 1795807686157,
+        "sentAt": 1795807687106,
+        "block": 64429095,
+        "txIndex": 3,
+        "timestamp": 1795807687,
+        "timestampMs": 1795807687800,
+        "seenAt": 1795807687308
+      },
+      "reactive": {
+        "hash": "0xc8c3d1bc231ce10a97b79865daea2901b16265d35eb3c89819aeccc8b383506d",
+        "block": 9399495,
+        "txIndex": 1,
+        "timestamp": 1795807687,
+        "seenAt": 1795807688611,
+        "seq": 17,
+        "tick": 80399
+      },
+      "destination": {
+        "hash": "0x6355160400635053d7a4f30c94f6dfc556c09750d9824b2678362bf5b97e984c",
+        "block": 68955261,
+        "txIndex": 1,
+        "timestamp": 1795807689,
+        "seenAt": 1795807690721,
+        "onchainLoopMs": 1200
+      },
+      "toTick": 80399
+    },
+    {
+      "i": 16,
+      "dir": "up",
+      "ticks": 118,
+      "fromTick": 80399,
+      "origin": {
+        "hash": "0xaccb0a9ff04ad48273babf4b00f0e356ce54d1fbd23758c861eddf0eb6da6023",
+        "submittedAt": 1795807697177,
+        "sentAt": 1795807697997,
+        "block": 64429150,
+        "txIndex": 2,
+        "timestamp": 1795807698,
+        "timestampMs": 1795807698800,
+        "seenAt": 1795807698221
+      },
+      "reactive": {
+        "hash": "0x06f2f4a76fce81076d5aa1e83fe462af906ec9d26b1a9c6f73221c888b18fb7e",
+        "block": 9399506,
+        "txIndex": 1,
+        "timestamp": 1795807698,
+        "seenAt": 1795807700105,
+        "seq": 18,
+        "tick": 80517
+      },
+      "destination": {
+        "hash": "0x0c2506f49eae88f2de3d8ebe71831d6de9602cc0e0eb9e43f1d81d68d55d0c03",
+        "block": 68955273,
+        "txIndex": 1,
+        "timestamp": 1795807701,
+        "seenAt": 1795807702779,
+        "onchainLoopMs": 2200
+      },
+      "toTick": 80517
+    },
+    {
+      "i": 17,
+      "dir": "down",
+      "ticks": 177,
+      "fromTick": 80517,
+      "origin": {
+        "hash": "0x06e64e4389aab8fcedc9b2feddf6c95e3a68897b953fbe88a6a25fa013ed4e53",
+        "submittedAt": 1795807709083,
+        "sentAt": 1795807709795,
+        "block": 64429209,
+        "txIndex": 2,
+        "timestamp": 1795807710,
+        "timestampMs": 1795807710600,
+        "seenAt": 1795807710050
+      },
+      "reactive": {
+        "hash": "0x282666ec809c8077f8ac27b9711675e6b29f10e18766bb0d4693dce7aaeab7a3",
+        "block": 9399517,
+        "txIndex": 1,
+        "timestamp": 1795807710,
+        "seenAt": 1795807711855,
+        "seq": 19,
+        "tick": 80340
+      },
+      "destination": {
+        "hash": "0x820285ae42ae94055120fead2c105773f2210a467aa5cbb20dbe6c2a897f4757",
+        "block": 68955285,
+        "txIndex": 1,
+        "timestamp": 1795807713,
+        "seenAt": 1795807715000,
+        "onchainLoopMs": 2400
+      },
+      "toTick": 80340
+    },
+    {
+      "i": 18,
+      "dir": "up",
+      "ticks": 146,
+      "fromTick": 80340,
+      "origin": {
+        "hash": "0x6e99fab2c73c3035d7efe804fe47fbbaf5d493ab8da8111f233cc6bc4534cf96",
+        "submittedAt": 1795807721313,
+        "sentAt": 1795807722369,
+        "block": 64429271,
+        "txIndex": 4,
+        "timestamp": 1795807723,
+        "timestampMs": 1795807723000,
+        "seenAt": 1795807722640
+      },
+      "reactive": {
+        "hash": "0x901136aa284fedc7146e7fcbdda7552cc5d1bd1a3ec4194d647dee90f0d4d065",
+        "block": 9399529,
+        "txIndex": 1,
+        "timestamp": 1795807722,
+        "seenAt": 1795807724459,
+        "seq": 20,
+        "tick": 80486
+      },
+      "destination": {
+        "hash": "0xfc5d970c292d2f5ad8e1faff33b7685c12e8e4a6b7f00dc97a78992681bab128",
+        "block": 68955297,
+        "txIndex": 1,
+        "timestamp": 1795807725,
+        "seenAt": 1795807726719,
+        "onchainLoopMs": 2000
+      },
+      "toTick": 80486
+    },
+    {
+      "i": 19,
+      "dir": "down",
+      "ticks": 142,
+      "fromTick": 80486,
+      "origin": {
+        "hash": "0xeef95f08fb70c6bc32b09f3ad8f339680f444650615fca1ae008163d3ac88df7",
+        "submittedAt": 1795807732873,
+        "sentAt": 1795807733791,
+        "block": 64429329,
+        "txIndex": 3,
+        "timestamp": 1795807734,
+        "timestampMs": 1795807734600,
+        "seenAt": 1795807734037
+      },
+      "reactive": {
+        "hash": "0xda38bfc37c84c395e9cd4841e3a06869a9f6978f0391d3b895c4175710fb701e",
+        "block": 9399539,
+        "txIndex": 1,
+        "timestamp": 1795807733,
+        "seenAt": 1795807735919,
+        "seq": 21,
+        "tick": 80344
+      },
+      "destination": {
+        "hash": "0xef7d1c09ed8db41f38fa218a46e0db273818b68ffaf256e91e02127266822d5a",
+        "block": 68955308,
+        "txIndex": 2,
+        "timestamp": 1795807736,
+        "seenAt": 1795807737410,
+        "onchainLoopMs": 1400
+      },
+      "toTick": 80344
+    },
+    {
+      "i": 20,
+      "dir": "up",
+      "ticks": 232,
+      "fromTick": 80344,
+      "origin": {
+        "hash": "0x1f8ee9ba62eb1f524c351ef4182f95a37c12454ffe95b5bc7e44ce81928d8c99",
+        "submittedAt": 1795807743834,
+        "sentAt": 1795807744654,
+        "block": 64429383,
+        "txIndex": 3,
+        "timestamp": 1795807745,
+        "timestampMs": 1795807745400,
+        "seenAt": 1795807744860
+      },
+      "reactive": {
+        "hash": "0xebf8a7ca54948b35474767bdd14e335c86eb4d06be879c6339fdc8b44d40373d",
+        "block": 9399549,
+        "txIndex": 1,
+        "timestamp": 1795807744,
+        "seenAt": 1795807746239,
+        "seq": 22,
+        "tick": 80576
+      },
+      "destination": {
+        "hash": "0xd0c507e503bcf691dfa072d3880a56d7f36087e4abfa22b21de401732959fce2",
+        "block": 68955319,
+        "txIndex": 2,
+        "timestamp": 1795807747,
+        "seenAt": 1795807748927,
+        "onchainLoopMs": 1600
+      },
+      "toTick": 80576
+    },
+    {
+      "i": 21,
+      "dir": "down",
+      "ticks": 272,
+      "fromTick": 80576,
+      "origin": {
+        "hash": "0xc62c79b2766d495d55c31fe8844d787cb30d47024cc4344ac0d53a8365a58a9e",
+        "submittedAt": 1795807755370,
+        "sentAt": 1795807756191,
+        "block": 64429441,
+        "txIndex": 2,
+        "timestamp": 1795807757,
+        "timestampMs": 1795807757000,
+        "seenAt": 1795807756407
+      },
+      "reactive": {
+        "hash": "0x18f7614397837e33402f956651f74f237ed627097c4fb39c5c3b1757c30694e3",
+        "block": 9399560,
+        "txIndex": 1,
+        "timestamp": 1795807756,
+        "seenAt": 1795807758323,
+        "seq": 23,
+        "tick": 80304
+      },
+      "destination": {
+        "hash": "0x2f78f42c8b8e748b8c9155e294edbe47525e88c809ec413d64f38267f01159f0",
+        "block": 68955331,
+        "txIndex": 1,
+        "timestamp": 1795807759,
+        "seenAt": 1795807760960,
+        "onchainLoopMs": 2000
+      },
+      "toTick": 80304
+    },
+    {
+      "i": 22,
+      "dir": "up",
+      "ticks": 175,
+      "fromTick": 80304,
+      "origin": {
+        "hash": "0x4e8ee3940d02cf4d996b7f3f7a7677c089c23122528b56b96a901faea025831c",
+        "submittedAt": 1795807767248,
+        "sentAt": 1795807768027,
+        "block": 64429500,
+        "txIndex": 3,
+        "timestamp": 1795807768,
+        "timestampMs": 1795807768800,
+        "seenAt": 1795807768250
+      },
+      "reactive": {
+        "hash": "0x563b4c1f259ffb2319d9b2a4b56a1eb1cb37b77a4bd887c2c9243ae8fa42fa34",
+        "block": 9399571,
+        "txIndex": 1,
+        "timestamp": 1795807768,
+        "seenAt": 1795807770070,
+        "seq": 24,
+        "tick": 80479
+      },
+      "destination": {
+        "hash": "0x57c487f983c63be480be4db3e3a45c970482703938b26ecf7dcb55507d142304",
+        "block": 68955343,
+        "txIndex": 1,
+        "timestamp": 1795807771,
+        "seenAt": 1795807772700,
+        "onchainLoopMs": 2200
+      },
+      "toTick": 80479
+    },
+    {
+      "i": 23,
+      "dir": "down",
+      "ticks": 242,
+      "fromTick": 80479,
+      "origin": {
+        "hash": "0x6844a29a1e53f5c8402f86753d6107c810d7469a94912bb8ab1e2dfad33af57f",
+        "submittedAt": 1795807778975,
+        "sentAt": 1795807780020,
+        "block": 64429560,
+        "txIndex": 3,
+        "timestamp": 1795807780,
+        "timestampMs": 1795807780800,
+        "seenAt": 1795807780238
+      },
+      "reactive": {
+        "hash": "0x7fc5f8117cd31c89e7f59ed6f3c58d07722d8912ac90fcb9ab23394e4ecc7c74",
+        "block": 9399582,
+        "txIndex": 1,
+        "timestamp": 1795807780,
+        "seenAt": 1795807782405,
+        "seq": 25,
         "tick": 80237
       },
       "destination": {
-        "hash": "0xafdaad202b6e95ebe1fb54f2d3140fb96d0f6e4083d0980f732308dfebad0ab8",
-        "block": 68952203,
-        "txIndex": 0,
-        "timestamp": 1795805333,
-        "seenAt": 1795805335881,
-        "onchainLoopMs": 740200
+        "hash": "0x149b107e475938f58dd4e0e0c147a62a4f9c9125dcaf5a4f38552936c5e0d57f",
+        "block": 68955355,
+        "txIndex": 1,
+        "timestamp": 1795807783,
+        "seenAt": 1795807784583,
+        "onchainLoopMs": 2200
       },
-      "toTick": 80237,
-      "arbs": [
-        {
-          "pool": "shielded",
-          "hash": "0xac6e97640e504e9ce5bfd7c4abfe55c34f5663492f32b394d264985785eda5c3",
-          "decidedAt": 1795805332348,
-          "sentAt": 1795805332357,
-          "refTick": 80237,
-          "poolTickBefore": 80473,
-          "gapTicks": -236,
-          "previewFeePips": 500,
-          "targetTick": 80242,
-          "block": 68952201,
-          "txIndex": 0,
-          "timestamp": 1795805330,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": -1.1388562942272393,
-          "quoteDelta": 3515.273541378775,
-          "pnlQuote": 40.365308385395565
-        },
-        {
-          "pool": "control",
-          "hash": "0xe5ee43866cbdd4f4a20175b15708e97775284c819f3bad08b770ab9fa75de503",
-          "decidedAt": 1795805332349,
-          "sentAt": 1795805332357,
-          "refTick": 80237,
-          "poolTickBefore": 80473,
-          "gapTicks": -236,
-          "previewFeePips": 500,
-          "targetTick": 80242,
-          "block": 68952202,
-          "txIndex": 0,
-          "timestamp": 1795805330,
-          "status": "success",
-          "feePaidPips": 500,
-          "baseDelta": -1.1388562942272393,
-          "quoteDelta": 3515.273541378775,
-          "pnlQuote": 40.365308385395565
-        }
-      ],
-      "postArbs": []
+      "toTick": 80237
+    },
+    {
+      "i": 24,
+      "dir": "up",
+      "ticks": 197,
+      "fromTick": 80237,
+      "origin": {
+        "hash": "0x2944aa9b7cce1b7109cdb2871b18a08039545c2b0afbda29b96b6219c7473da2",
+        "submittedAt": 1795807791125,
+        "sentAt": 1795807791962,
+        "block": 64429619,
+        "txIndex": 2,
+        "timestamp": 1795807792,
+        "timestampMs": 1795807792600,
+        "seenAt": 1795807792180
+      },
+      "reactive": {
+        "hash": "0x74d21df3187f9b44ecfd7224c9a9131ee15cd1fa368b01dabc0711d12848c893",
+        "block": 9399593,
+        "txIndex": 1,
+        "timestamp": 1795807791,
+        "seenAt": 1795807793644,
+        "seq": 26,
+        "tick": 80434
+      },
+      "destination": {
+        "hash": "0x1eb00d37ca5b6d641cf4e9aaf2739566d2f0fcbd5ff3ac2176a09db9557d56ed",
+        "block": 68955366,
+        "txIndex": 1,
+        "timestamp": 1795807794,
+        "seenAt": 1795807795926,
+        "onchainLoopMs": 1400
+      },
+      "toTick": 80434
+    },
+    {
+      "i": 25,
+      "dir": "down",
+      "ticks": 251,
+      "fromTick": 80434,
+      "origin": {
+        "hash": "0x7760ee2f3737855805b3c8496b4d724a3d13724aee0dd0c33cbcd69726df7a21",
+        "submittedAt": 1795807802326,
+        "sentAt": 1795807803129,
+        "block": 64429675,
+        "txIndex": 7,
+        "timestamp": 1795807803,
+        "timestampMs": 1795807803800,
+        "seenAt": 1795807803379
+      },
+      "reactive": {
+        "hash": "0x8c5977907f4c6c5be9e5aaa4426fb5d76529ccf1f500d1f115280da36d9ec7fa",
+        "block": 9399603,
+        "txIndex": 1,
+        "timestamp": 1795807802,
+        "seenAt": 1795807804832,
+        "seq": 27,
+        "tick": 80183
+      },
+      "destination": {
+        "hash": "0xb5982048648e1f9230eb3650ad5b6d97c5d0e423a78a16a6cb1be0e15c1c231b",
+        "block": 68955377,
+        "txIndex": 1,
+        "timestamp": 1795807805,
+        "seenAt": 1795807806643,
+        "onchainLoopMs": 1200
+      },
+      "toTick": 80183
+    },
+    {
+      "i": 26,
+      "dir": "up",
+      "ticks": 195,
+      "fromTick": 80183,
+      "origin": {
+        "hash": "0x9f04afaa8a72dc13ac0005a6ba1474a5a76c7c9d3a5a04fa91d3a26d51eb903a",
+        "submittedAt": 1795807813586,
+        "sentAt": 1795807814414,
+        "block": 64429732,
+        "txIndex": 2,
+        "timestamp": 1795807815,
+        "timestampMs": 1795807815200,
+        "seenAt": 1795807814646
+      },
+      "reactive": {
+        "hash": "0x33d4ca6fff2e6325f5e7e2e8306f6afdc49e37d6109f8e1d8a3ff285d060cd4f",
+        "block": 9399614,
+        "txIndex": 1,
+        "timestamp": 1795807814,
+        "seenAt": 1795807816481,
+        "seq": 28,
+        "tick": 80378
+      },
+      "destination": {
+        "hash": "0xaae5fe3798c3a7401b3d5a55b96bf92fd7dedd65659dbf8a9c1a3dadcbbed34a",
+        "block": 68955389,
+        "txIndex": 1,
+        "timestamp": 1795807817,
+        "seenAt": 1795807819179,
+        "onchainLoopMs": 1800
+      },
+      "toTick": 80378
+    },
+    {
+      "i": 27,
+      "dir": "down",
+      "ticks": 127,
+      "fromTick": 80378,
+      "origin": {
+        "hash": "0xa32882267fce905ab9aca06e765c51184c1e462bb682fc00507f167461c85117",
+        "submittedAt": 1795807825627,
+        "sentAt": 1795807826565,
+        "block": 64429792,
+        "txIndex": 5,
+        "timestamp": 1795807827,
+        "timestampMs": 1795807827200,
+        "seenAt": 1795807826971
+      },
+      "reactive": {
+        "hash": "0xd79df9866c769d4462ae2016d7846ce288aea11f60bc2ab57fb62338dc57f3ed",
+        "block": 9399625,
+        "txIndex": 1,
+        "timestamp": 1795807826,
+        "seenAt": 1795807828409,
+        "seq": 29,
+        "tick": 80251
+      },
+      "destination": {
+        "hash": "0x9d35056a855413b632ee8658eaff2e0939dc0260e261997712808ced9749ab06",
+        "block": 68955401,
+        "txIndex": 3,
+        "timestamp": 1795807829,
+        "seenAt": 1795807830907,
+        "onchainLoopMs": 1800
+      },
+      "toTick": 80251
+    },
+    {
+      "i": 28,
+      "dir": "up",
+      "ticks": 251,
+      "fromTick": 80251,
+      "origin": {
+        "hash": "0x53cb734696709f8fb03954c9ea1703937514c519ac50c7409cfe583d19818b30",
+        "submittedAt": 1795807837265,
+        "sentAt": 1795807838094,
+        "block": 64429850,
+        "txIndex": 4,
+        "timestamp": 1795807838,
+        "timestampMs": 1795807838800,
+        "seenAt": 1795807838308
+      },
+      "reactive": {
+        "hash": "0x3791c636f477054a97b9fd09b1aff1398a5bc930493cdb4a80bdb46139aaf0dd",
+        "block": 9399636,
+        "txIndex": 1,
+        "timestamp": 1795807838,
+        "seenAt": 1795807840123,
+        "seq": 30,
+        "tick": 80502
+      },
+      "destination": {
+        "hash": "0xd7e758080f1fc40856af0e72cbf2a8367d04d2cf054843d373dbc8c646613d2a",
+        "block": 68955413,
+        "txIndex": 1,
+        "timestamp": 1795807841,
+        "seenAt": 1795807842243,
+        "onchainLoopMs": 2200
+      },
+      "toTick": 80502
+    },
+    {
+      "i": 29,
+      "dir": "down",
+      "ticks": 84,
+      "fromTick": 80502,
+      "origin": {
+        "hash": "0xa478ac6d1fa01fc693c577357b829a0dd0c2ffa3bedd1796afa1d48895dd8d2f",
+        "submittedAt": 1795807848548,
+        "sentAt": 1795807849381,
+        "block": 64429906,
+        "txIndex": 2,
+        "timestamp": 1795807850,
+        "timestampMs": 1795807850000,
+        "seenAt": 1795807849600
+      },
+      "reactive": {
+        "hash": "0x7673855fc3ad03701311a2d6f7534e189b61650bd2be1c259fac7f9672eb457e",
+        "block": 9399646,
+        "txIndex": 1,
+        "timestamp": 1795807849,
+        "seenAt": 1795807851609,
+        "seq": 31,
+        "tick": 80418
+      },
+      "destination": {
+        "hash": "0xffc90ac6fb9c0a1563580f570a80147314debc3da179d7d27de3eb2fa7bb655f",
+        "block": 68955423,
+        "txIndex": 4,
+        "timestamp": 1795807851,
+        "seenAt": 1795807852527,
+        "onchainLoopMs": 1000
+      },
+      "toTick": 80418
+    },
+    {
+      "i": 30,
+      "dir": "up",
+      "ticks": 177,
+      "fromTick": 80418,
+      "origin": {
+        "hash": "0xc2bd20b87650330a7241b54c3ccd6dd229d679b8434bbbb748cc2a7191a00f47",
+        "submittedAt": 1795807858850,
+        "sentAt": 1795807859645,
+        "block": 64429958,
+        "txIndex": 3,
+        "timestamp": 1795807860,
+        "timestampMs": 1795807860400,
+        "seenAt": 1795807859867
+      },
+      "reactive": {
+        "hash": "0x7273e5fecf267f1efe5651bd29cd961daa9122efa4ccb0fdb203b8c39b57c6d8",
+        "block": 9399656,
+        "txIndex": 1,
+        "timestamp": 1795807859,
+        "seenAt": 1795807861734,
+        "seq": 32,
+        "tick": 80595
+      },
+      "destination": {
+        "hash": "0x5b1a2dad428f2dcd7b1b799f612c9de641d2d7b4a6b6b7603adc550f5972e9e9",
+        "block": 68955434,
+        "txIndex": 1,
+        "timestamp": 1795807862,
+        "seenAt": 1795807863719,
+        "onchainLoopMs": 1600
+      },
+      "toTick": 80595
+    },
+    {
+      "i": 31,
+      "dir": "down",
+      "ticks": 142,
+      "fromTick": 80595,
+      "origin": {
+        "hash": "0xac11ccc76498243170e2a8af31a58bab6320b8f84a465406540041e8c059ee13",
+        "submittedAt": 1795807869974,
+        "sentAt": 1795807870783,
+        "block": 64430014,
+        "txIndex": 3,
+        "timestamp": 1795807871,
+        "timestampMs": 1795807871600,
+        "seenAt": 1795807871013
+      },
+      "reactive": {
+        "hash": "0x402f850510a6972e7729d8a5c35f0945f726ba23c29674a784b442fc9fbe740e",
+        "block": 9399666,
+        "txIndex": 1,
+        "timestamp": 1795807870,
+        "seenAt": 1795807872912,
+        "seq": 33,
+        "tick": 80453
+      },
+      "destination": {
+        "hash": "0x286b6d82249ef36562c44def2fd20b9215b783e2a498ecb764c6441efff87449",
+        "block": 68955445,
+        "txIndex": 2,
+        "timestamp": 1795807873,
+        "seenAt": 1795807874427,
+        "onchainLoopMs": 1400
+      },
+      "toTick": 80453
+    },
+    {
+      "i": 32,
+      "dir": "up",
+      "ticks": 207,
+      "fromTick": 80453,
+      "origin": {
+        "hash": "0xa39ed396e5cb44eb24f87ca310509834eb0078256b620d93df42aac41c0bf794",
+        "submittedAt": 1795807880977,
+        "sentAt": 1795807881797,
+        "block": 64430069,
+        "txIndex": 3,
+        "timestamp": 1795807882,
+        "timestampMs": 1795807882600,
+        "seenAt": 1795807882087
+      },
+      "reactive": {
+        "hash": "0xd836260272ba040ea1d78321737b345c8a7d16f53dc750a06ab0b03229974c27",
+        "block": 9399676,
+        "txIndex": 1,
+        "timestamp": 1795807881,
+        "seenAt": 1795807884023,
+        "seq": 34,
+        "tick": 80660
+      },
+      "destination": {
+        "hash": "0x1a02da66d686b28c9fa62626fea34cb642239cb6b44d4b7d784adf2f472bd2bf",
+        "block": 68955456,
+        "txIndex": 1,
+        "timestamp": 1795807884,
+        "seenAt": 1795807885033,
+        "onchainLoopMs": 1400
+      },
+      "toTick": 80660
+    },
+    {
+      "i": 33,
+      "dir": "down",
+      "ticks": 143,
+      "fromTick": 80660,
+      "origin": {
+        "hash": "0xafdb3b6cba47175bc16db50555b64cb42cca7ee231583d08d61322777c6198e3",
+        "submittedAt": 1795807891458,
+        "sentAt": 1795807892232,
+        "block": 64430121,
+        "txIndex": 4,
+        "timestamp": 1795807893,
+        "timestampMs": 1795807893000,
+        "seenAt": 1795807892571
+      },
+      "reactive": {
+        "hash": "0x2d7ec68db4aed8270e85e75bf4abcc7a499fa7983c24566c91d38807604eb4a8",
+        "block": 9399686,
+        "txIndex": 1,
+        "timestamp": 1795807892,
+        "seenAt": 1795807894603,
+        "seq": 35,
+        "tick": 80517
+      },
+      "destination": {
+        "hash": "0xc69075b01013d3088709b6c022e8ea5b12819021b5d88c9ee09dfe50d91d49d6",
+        "block": 68955467,
+        "txIndex": 1,
+        "timestamp": 1795807895,
+        "seenAt": 1795807896821,
+        "onchainLoopMs": 2000
+      },
+      "toTick": 80517
+    },
+    {
+      "i": 34,
+      "dir": "up",
+      "ticks": 189,
+      "fromTick": 80517,
+      "origin": {
+        "hash": "0xc0c94e1979be2bf3ffa20cbedf71a6cf3939a48c14d896ff179dfb17b4ea2631",
+        "submittedAt": 1795807904042,
+        "sentAt": 1795807905395,
+        "block": 64430186,
+        "txIndex": 3,
+        "timestamp": 1795807906,
+        "timestampMs": 1795807906000,
+        "seenAt": 1795807906010
+      },
+      "reactive": {
+        "hash": "0x93dd53c71f4e41f1c50f002299c08791603416b0acb8591eccf6de5f24799bbc",
+        "block": 9399697,
+        "txIndex": 1,
+        "timestamp": 1795807904,
+        "seenAt": 1795807908101,
+        "seq": 36,
+        "tick": 80706
+      },
+      "destination": {
+        "hash": "0x3c7958189e2bcfe5a20456fd90c55662861ce5004f761da7aebb2d3d385314dd",
+        "block": 68955479,
+        "txIndex": 1,
+        "timestamp": 1795807907,
+        "seenAt": 1795807908503,
+        "onchainLoopMs": 1000
+      },
+      "toTick": 80706
+    },
+    {
+      "i": 35,
+      "dir": "down",
+      "ticks": 203,
+      "fromTick": 80706,
+      "origin": {
+        "hash": "0x95eb92a63e3047feb76d281de3ae5bc57782e470fc3f73980340cabb0f1eac61",
+        "submittedAt": 1795807914831,
+        "sentAt": 1795807915576,
+        "block": 64430238,
+        "txIndex": 2,
+        "timestamp": 1795807916,
+        "timestampMs": 1795807916400,
+        "seenAt": 1795807915821
+      },
+      "reactive": {
+        "hash": "0x98fe24b8e787863efd132353dff4377b0d12578f0de23e388e32e8660da0f144",
+        "block": 9399707,
+        "txIndex": 1,
+        "timestamp": 1795807915,
+        "seenAt": 1795807918197,
+        "seq": 37,
+        "tick": 80503
+      },
+      "destination": {
+        "hash": "0xd95691168128f04130ecd48ca5c2b6d19578dfdf33dc63cf1a6fdc94fc964b55",
+        "block": 68955490,
+        "txIndex": 1,
+        "timestamp": 1795807918,
+        "seenAt": 1795807919839,
+        "onchainLoopMs": 1600
+      },
+      "toTick": 80503
+    },
+    {
+      "i": 36,
+      "dir": "up",
+      "ticks": 264,
+      "fromTick": 80503,
+      "origin": {
+        "hash": "0xbc448c6455eff68e44e51625e1db53c7cd5e0d73fb41f08af5a0a577054f229c",
+        "submittedAt": 1795807926281,
+        "sentAt": 1795807927122,
+        "block": 64430295,
+        "txIndex": 2,
+        "timestamp": 1795807927,
+        "timestampMs": 1795807927800,
+        "seenAt": 1795807927328
+      },
+      "reactive": {
+        "hash": "0x167479e565a9113be7477fb6302b8511c6757ea14ce641ee5fd45512feb29afb",
+        "block": 9399718,
+        "txIndex": 1,
+        "timestamp": 1795807927,
+        "seenAt": 1795807929071,
+        "seq": 38,
+        "tick": 80767
+      },
+      "destination": {
+        "hash": "0x7874422d3510bfc10ea0a0ef6d46dab021ba1ded35cf4d4d6b4f0d9d8c9273f8",
+        "block": 68955502,
+        "txIndex": 1,
+        "timestamp": 1795807930,
+        "seenAt": 1795807931891,
+        "onchainLoopMs": 2200
+      },
+      "toTick": 80767
+    },
+    {
+      "i": 37,
+      "dir": "down",
+      "ticks": 128,
+      "fromTick": 80767,
+      "origin": {
+        "hash": "0x9b9056efb7b0cdb37b42516727fe492d1572a5bde592659563e5b549a0528c52",
+        "submittedAt": 1795807938117,
+        "sentAt": 1795807938884,
+        "block": 64430354,
+        "txIndex": 3,
+        "timestamp": 1795807939,
+        "timestampMs": 1795807939600,
+        "seenAt": 1795807939181
+      },
+      "reactive": {
+        "hash": "0x190f6f34f2a853a0e6715c97b251923e784ca824a459ed037e5b86cfefd7f118",
+        "block": 9399729,
+        "txIndex": 1,
+        "timestamp": 1795807939,
+        "seenAt": 1795807940610,
+        "seq": 39,
+        "tick": 80639
+      },
+      "destination": {
+        "hash": "0x6e50fb593924fb171d7c96da345580985611c63a3b6859cfb2ad478d13abdb92",
+        "block": 68955513,
+        "txIndex": 1,
+        "timestamp": 1795807941,
+        "seenAt": 1795807942571,
+        "onchainLoopMs": 1400
+      },
+      "toTick": 80639
+    },
+    {
+      "i": 38,
+      "dir": "up",
+      "ticks": 145,
+      "fromTick": 80639,
+      "origin": {
+        "hash": "0xc5c055c562c6cb16cb3aa5b6246b5ef8223c7a172848af2bdb771712851ef3f7",
+        "submittedAt": 1795807948828,
+        "sentAt": 1795807949800,
+        "block": 64430409,
+        "txIndex": 4,
+        "timestamp": 1795807950,
+        "timestampMs": 1795807950600,
+        "seenAt": 1795807950045
+      },
+      "reactive": {
+        "hash": "0x176ebfc04a657e522591fdf0cc3d0269bedd21a285914c7e9cc88a6ed3eb148f",
+        "block": 9399740,
+        "txIndex": 1,
+        "timestamp": 1795807950,
+        "seenAt": 1795807951756,
+        "seq": 40,
+        "tick": 80784
+      },
+      "destination": {
+        "hash": "0xdb869d36c13d264a365b8150835a86e6e8fa02d6063cf5d0a61877027dd72e1e",
+        "block": 68955525,
+        "txIndex": 1,
+        "timestamp": 1795807953,
+        "seenAt": 1795807954462,
+        "onchainLoopMs": 2400
+      },
+      "toTick": 80784
+    },
+    {
+      "i": 39,
+      "dir": "down",
+      "ticks": 149,
+      "fromTick": 80784,
+      "origin": {
+        "hash": "0x100df5c342a99aacb21c67353f8c48dff3b7020df6fe4c4caa4db6fd0791d25a",
+        "submittedAt": 1795807960897,
+        "sentAt": 1795807962006,
+        "block": 64430470,
+        "txIndex": 3,
+        "timestamp": 1795807962,
+        "timestampMs": 1795807962800,
+        "seenAt": 1795807962238
+      },
+      "reactive": {
+        "hash": "0x520bf7b836336e686fb0b40a873c6e884e0f928385e2c3ce262ac3db04bd5125",
+        "block": 9399751,
+        "txIndex": 1,
+        "timestamp": 1795807961,
+        "seenAt": 1795807963676,
+        "seq": 41,
+        "tick": 80635
+      },
+      "destination": {
+        "hash": "0x7be6b548f0991357b5084015c3af493f289963bc27013739732307f28a104252",
+        "block": 68955536,
+        "txIndex": 1,
+        "timestamp": 1795807964,
+        "seenAt": 1795807965812,
+        "onchainLoopMs": 1200
+      },
+      "toTick": 80635
     }
   ]
 }
