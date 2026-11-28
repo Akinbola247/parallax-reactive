@@ -15,6 +15,7 @@ import { arg } from "../config.js";
 const url = arg("url", "http://localhost:3211/shock/")!;
 const index = Number(arg("account", "3"));
 const shot = arg("shot", "/tmp/e2e");
+const record = arg("record"); // directory: record a 1920x1080 headed video of the flow
 
 const keys = [...readFileSync("/Users/apple/Desktop/multihack/.secrets/evm-wallets.txt", "utf8").matchAll(/Private key:\s*(0x[0-9a-fA-F]{64})/g)].map((m) => m[1]);
 const account = privateKeyToAccount(keys[index] as Hex);
@@ -26,8 +27,17 @@ async function main() {
   console.log("account", index, account.address);
   let chainId = "0x1"; // start on the "wrong" chain to exercise the switch
   let authorised = false; // like MetaMask: eth_accounts is empty until the user connects
-  const browser = await chromium.launch({ channel: "chrome", headless: true });
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const browser = await chromium.launch({ channel: "chrome", headless: !record, args: record ? ["--window-size=1920,1080"] : [] });
+  const ctx = await browser.newContext(
+    record ? { viewport: { width: 1920, height: 1080 }, recordVideo: { dir: record, size: { width: 1920, height: 1080 } } } : { viewport: { width: 1440, height: 1000 } },
+  );
+  const page = await ctx.newPage();
+  const beat = (ms: number) => (record ? page.waitForTimeout(ms) : Promise.resolve());
+  const focus = async (label: string) => {
+    if (!record) return;
+    await page.evaluate(`document.querySelector("section[aria-label='${label}']")?.scrollIntoView({behavior: "smooth", block: "center"})`);
+    await page.waitForTimeout(1200);
+  };
   page.on("pageerror", (e) => console.log("pageerror", String(e)));
   await page.exposeFunction("__rpc", async (method: string, params: unknown[]) => {
     switch (method) {
@@ -63,6 +73,7 @@ async function main() {
     };
   `);
   await page.goto(url, { waitUntil: "networkidle" });
+  await beat(3500);
   const click = async (name: RegExp) => {
     const b = page.getByRole("button", { name });
     await b.waitFor({ state: "visible", timeout: 60_000 });
@@ -70,9 +81,14 @@ async function main() {
     await b.click();
     console.log("clicked", name.source);
   };
+  await focus("Connect a wallet");
   await click(/Connect wallet/);
+  await beat(1500);
+  await focus("Switch to Base Sepolia");
   await click(/Switch \/ add Base Sepolia/);
   await page.waitForTimeout(5000);
+  await focus("Test tokens");
+  await beat(1500);
   const needTokens = await page.getByRole("button", { name: /Get 20 pETH/ }).isEnabled();
   const balances = await page.getByText(/pETH · .* pUSD$/).first().textContent();
   console.log("balances", balances);
@@ -86,16 +102,23 @@ async function main() {
     await click(/Approve p(USD|ETH)/);
     await page.waitForTimeout(6000);
   }
+  await focus("Fire a price shock on the Base reference pool");
+  await beat(1500);
   await click(/Fire shock/);
+  await focus("Watch the loop close");
   const t0 = Date.now();
   await page.getByText(/ReferenceUpdated · on-chain loop/).waitFor({ timeout: 120_000 });
   console.log("loop closed in UI after", Date.now() - t0, "ms");
   await page.waitForTimeout(5000);
+  await beat(4000);
+  await focus("Shielded vs control, right now");
+  await beat(9000);
   const cells = await page.locator("section[aria-label='Watch the loop close'] .stage-cell").allInnerTexts();
   console.log(cells.map((c) => c.replace(/\n+/g, " | ")).join("\n"));
   const effect = await page.locator("section[aria-label='Shielded vs control, right now'] .readouts").innerText();
   console.log("effect:", effect.replace(/\n+/g, " | "));
   await page.screenshot({ path: `${shot}-shock.png`, fullPage: true });
+  await ctx.close();
   await browser.close();
 }
 main().catch((e) => {

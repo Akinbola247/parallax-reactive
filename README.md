@@ -8,7 +8,7 @@
 
 - **Try it with a wallet:** https://akinbola247.github.io/parallax-reactive/shock/. Connect MetaMask, switch to Base Sepolia, take test tokens from the in-app faucet, fire a real price shock, and watch its loop close across three chains
 - **Live site:** https://akinbola247.github.io/parallax-reactive/, with pages [/live](https://akinbola247.github.io/parallax-reactive/live/) (shielded vs control monitor), [/loops](https://akinbola247.github.io/parallax-reactive/loops/) (every loop, each with its own page), [/latency](https://akinbola247.github.io/parallax-reactive/latency/), [/mechanism](https://akinbola247.github.io/parallax-reactive/mechanism/), [/contracts](https://akinbola247.github.io/parallax-reactive/contracts/) and [/docs](https://akinbola247.github.io/parallax-reactive/docs/)
-- **Walkthrough video (no voice, 1:55):** [`demo/parallax-walkthrough.webm`](demo/parallax-walkthrough.webm). The narrated shot list is in DEMO_SCRIPT.md
+- **Videos (no voice):** [`demo/parallax-walkthrough.webm`](demo/parallax-walkthrough.webm), a 1:55 tour of every page, and [`demo/parallax-wallet-flow.webm`](demo/parallax-wallet-flow.webm), a wallet firing a real shock on the live site with the loop closing on testnet. The narrated shot list and the MetaMask recorder steps are in DEMO_SCRIPT.md
 - **Track:** Reactive Omni Buildathon, *Every Second Counts*
 - **Loop:** Base Sepolia `Swap` → Reactive Lasna `react()` → Unichain Sepolia `onReference()` → `beforeSwap` dynamic fee
 - **Latency results:** [LATENCY.md](LATENCY.md) · **Submission answers:** [SUBMISSION.md](SUBMISSION.md) · **Demo script:** [DEMO_SCRIPT.md](DEMO_SCRIPT.md)
