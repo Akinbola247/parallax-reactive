@@ -1,27 +1,18 @@
-# Parallax — funding needed (testnet only)
+# Parallax: funding status
 
-Checked 2026-11-27: all three Parallax wallets hold **0** on Ethereum Sepolia, Base Sepolia, Unichain Sepolia and Reactive Lasna.
-Every faucet we know of for these chains needs a CAPTCHA, a login, or a mainnet balance, so the agent did not try them.
-Local development and tests run on anvil in the meantime, so nothing else is blocked.
+**No more funding is needed.** On 2026-11-27 the deployer received Ethereum Sepolia ETH. We bridged it with the official OP-stack bridges to Base Sepolia and Unichain Sepolia, and with the official Reactive faucet to Lasna (1 ETH = 100 lREACT). Everything is deployed and the benchmarks have run.
 
-## Minimum ask (deployer wallet only; the agent funds the other two wallets from it)
+Balances on 2026-11-28 after deployment and 64 benchmark loops:
 
-| Chain | Chain ID | Address | Amount | Used for |
-|---|---|---|---|---|
-| **Base Sepolia** | 84532 | `0x6f5aB0EC5755b025978087D45F6c842B61eAD24A` | **0.3 ETH** | Origin pool and tokens on Base, swaps that cause price shocks, plus **0.2 ETH sent to the official Reactive faucet** (`0x2afaFD298b23b62760711756088F75B7409f5967` on Base Sepolia, 1 ETH = 100 lREACT), which yields about 20 lREACT. Lasna gas costs 100 gwei, so deployment takes about 0.6 lREACT and each forwarded shock about 0.04 lREACT |
-| **Unichain Sepolia** | 1301 | `0x6f5aB0EC5755b025978087D45F6c842B61eAD24A` | **0.2 ETH** | Diamond hook, two pools, liquidity, prepaid callback balance, arbitrage-bot swaps |
+| Wallet / contract | Chain | Balance |
+|---|---|---|
+| Deployer `0x6f5aB0EC5755b025978087D45F6c842B61eAD24A` | Ethereum Sepolia | ~0.06 ETH |
+| Deployer | Base Sepolia | ~0.0095 ETH |
+| Deployer | Unichain Sepolia | ~0.0075 ETH |
+| Deployer | Lasna | ~0.07 lREACT, plus ~5 lREACT pending from faucet request `0x265ce86a…552c` |
+| Reactive diamond `0x2591…E4cd` | Lasna | ~0.82 lREACT, about 33 more loops at ~0.0245 lREACT per reactive transaction |
+| Hook diamond callback reserves (callback proxy) | Unichain Sepolia | ~0.00198 ETH, thousands of callbacks |
+| Shock trader `0xDCf1…0964` | Base Sepolia | ~0.0029 ETH |
+| Arbitrage bot `0x167f…8cfc` | Unichain Sepolia | ~0.0030 ETH |
 
-**Alternative:** send **≥ 0.6 Ethereum Sepolia ETH** (chain 11155111) to the same deployer address. The agent can then bridge it to Base Sepolia and Unichain Sepolia through the official OP-stack bridges, and to Lasna through the Sepolia Reactive faucet (`0x9b9BB25f1A81078C544C829c5EB7822d747Cf434`). This route adds bridge delay of roughly 1 to 3 minutes per deposit.
-
-Faucets that work with a browser login or CAPTCHA:
-- Base Sepolia: https://portal.cdp.coinbase.com/products/faucet, https://www.alchemy.com/faucets/base-sepolia
-- Unichain Sepolia: https://faucet.quicknode.com/unichain/sepolia, https://www.alchemy.com/faucets/unichain-sepolia
-- Ethereum Sepolia: https://cloud.google.com/application/web3/faucet/ethereum/sepolia, https://sepolia-faucet.pk910.de (PoW)
-
-Other wallets (the deployer funds them, so they need nothing directly):
-- `0xDCf1f0f3aD0ad116ca1CDEda7095338dDF0C0964` (shock trader, Base Sepolia)
-- `0x167f8b68De0bF60dfe8d1cD6B22390bE8B168cfc` (arbitrage bot, Unichain Sepolia)
-
-## Estimated use (measured gas prices on 2026-11-27)
-- Lasna: 100 gwei gas. Deploying the reactive diamond uses about 0.6 lREACT. Each reactive transaction with a callback (about 400k gas including the 100k surcharge) costs about 0.04 lREACT. A benchmark of more than 60 shocks plus the demo comes to about 4 to 6 lREACT.
-- Base Sepolia and Unichain Sepolia: gas costs 0.006 gwei and 0.0015 gwei, so even hundreds of transactions cost less than 0.01 ETH. Most of the ETH asked for goes to the lREACT faucet and to prepaid callback balances.
+If the reactive diamond runs low, top it up from the deployer with `cast send 0x259195A8490e2738f50f48181e577C5Bb8B3E4cd --value 1ether --rpc-url https://lasna-rpc.rnk.dev/ --private-key $DEPLOYER_PK`, or send Sepolia ETH to the faucet `0x9b9BB25f1A81078C544C829c5EB7822d747Cf434` with `request(address)`.

@@ -6,7 +6,8 @@
 
 **Parallax is a cross-chain LVR shield for Uniswap v4 LPs.** A reactive contract on Reactive Lasna watches a reference pool on Base Sepolia. Through a Reactive callback it updates a Uniswap v4 hook on Unichain Sepolia. While the local pool is stale, the hook charges arbitrage a surge fee about as large as the price gap, so the value goes to LPs instead of the first arbitrageur.
 
-- **Live site:** https://akinbola247.github.io/parallax-reactive/
+- **Live site:** https://akinbola247.github.io/parallax-reactive/, with pages [/live](https://akinbola247.github.io/parallax-reactive/live/) (shielded vs control monitor), [/loops](https://akinbola247.github.io/parallax-reactive/loops/) (every loop, each with its own page), [/latency](https://akinbola247.github.io/parallax-reactive/latency/), [/mechanism](https://akinbola247.github.io/parallax-reactive/mechanism/), [/contracts](https://akinbola247.github.io/parallax-reactive/contracts/) and [/docs](https://akinbola247.github.io/parallax-reactive/docs/)
+- **Walkthrough video (no voice, 1:55):** [`demo/parallax-walkthrough.webm`](demo/parallax-walkthrough.webm). The narrated shot list is in DEMO_SCRIPT.md
 - **Track:** Reactive Omni Buildathon, *Every Second Counts*
 - **Loop:** Base Sepolia `Swap` → Reactive Lasna `react()` → Unichain Sepolia `onReference()` → `beforeSwap` dynamic fee
 - **Latency results:** [LATENCY.md](LATENCY.md) · **Submission answers:** [SUBMISSION.md](SUBMISSION.md) · **Demo script:** [DEMO_SCRIPT.md](DEMO_SCRIPT.md)
@@ -68,7 +69,7 @@ contracts/                     Foundry
   script/                      DeployOrigin (Base), DeployReactive + ConnectReactive (Lasna), DeployHook (Unichain)
   test/                        unit, fuzz, v4 PoolManager and full-loop tests
 scripts/                       TypeScript (viem): shock, arb-bot, bench, report, relay-local, deploy-all.sh
-web/                           Next.js static export (GitHub Pages): live and replay dashboard
+web/                           Next.js static export (GitHub Pages), multipage: overview, live, loops/[id], latency, mechanism, contracts, docs
 data/                          benchmark output (JSON), summary used by LATENCY.md and the site
 ```
 

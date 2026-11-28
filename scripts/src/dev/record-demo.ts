@@ -11,32 +11,22 @@ const base = (process.argv[2] ?? "https://akinbola247.github.io/parallax-reactiv
 const out = resolve(ROOT, "demo");
 
 async function smoothScroll(page: Page, to: number, ms = 1600) {
-  await page.evaluate(
-    async ([target, dur]) => {
-      const start = window.scrollY;
-      const t0 = performance.now();
-      await new Promise<void>((done) => {
-        const step = (now: number) => {
-          const k = Math.min(1, (now - t0) / (dur as number));
-          const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-          window.scrollTo(0, start + ((target as number) - start) * e);
-          if (k < 1) requestAnimationFrame(step);
-          else done();
-        };
-        requestAnimationFrame(step);
-      });
-    },
-    [to, ms],
-  );
+  // string body: tsx would otherwise inject __name helpers into the browser context
+  await page.evaluate(`new Promise((done) => {
+    const start = window.scrollY, t0 = performance.now(), dur = ${ms}, target = ${to};
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      window.scrollTo(0, start + (target - start) * e);
+      if (k < 1) requestAnimationFrame(tick); else done(null);
+    };
+    requestAnimationFrame(tick);
+  })`);
 }
 async function scrollToSel(page: Page, sel: string, offset = -80) {
-  const y = await page.evaluate(
-    ([s, o]) => {
-      const el = document.querySelector(s as string);
-      return el ? el.getBoundingClientRect().top + window.scrollY + (o as number) : 0;
-    },
-    [sel, offset],
-  );
+  const y = (await page.evaluate(
+    `(() => { const el = document.querySelector(${JSON.stringify(sel)}); return el ? el.getBoundingClientRect().top + window.scrollY + (${offset}) : 0; })()`,
+  )) as number;
   await smoothScroll(page, y);
 }
 
