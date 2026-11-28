@@ -117,6 +117,8 @@ Storage uses the diamond-storage pattern: `LibShield.Storage` sits at `keccak256
 
 All addresses, facets included, are in [`contracts/deployments/`](contracts/deployments). Deployment transactions are in `contracts/broadcast/`. The hook diamond was created in Unichain Sepolia tx [`0xc77f68d5…`](https://sepolia.uniscan.xyz/tx/0xc77f68d515bf40e63e1a44159ab57a43aa767ba87e6ea0972760cd1217775434), and the reactive diamond in Lasna tx [`0xd72237fe…`](https://lasna.reactscan.net/tx/0xd72237fe93d3b1d8650b9177bf16c0fcfbb9c25e4a81a926bc84a7f10b808376).
 
+**Source verification** (`scripts/verify-all.sh`, no paid API keys): every Lasna contract, including the reactive diamond and its facets, is verified on Sourcify, as the Reactive docs recommend. On Unichain Sepolia Blockscout, the hook diamond, every hook facet, the init contract, pETH and pUSD are verified. On Base Sepolia Blockscout, pETH, pUSD and the faucet are verified. Blockscout rate-limits unauthenticated submissions, so the script spaces them out.
+
 Third-party addresses (checked against official docs and `cast code` on 2026-11-27):
 
 | What | Address | Source |
