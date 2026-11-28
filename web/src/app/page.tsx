@@ -29,8 +29,11 @@ export default function Landing() {
                 Sepolia. From then on, the hook charges the arbitrage leg a fee about as large as the gap.
               </p>
               <div className="cta-row">
-                <Link className="btn primary" href="/live/">
-                  Open the live monitor →
+                <Link className="btn primary" href="/shock/">
+                  Fire a price shock →
+                </Link>
+                <Link className="btn" href="/live/">
+                  Live monitor
                 </Link>
                 <Link className="btn" href="/loops/">
                   Inspect {loops.length} loops

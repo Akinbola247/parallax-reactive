@@ -45,5 +45,9 @@
     "shieldedPoolId": "0x6e173fca9d67336b5a3eceb74c3174a9ffe6c7c69feb3f6e0ae9cb1e928821d9",
     "shieldedTickSpacing": 60,
     "telemetryFacet": "0x63ECdE8b5a9431C3F6dFf723A434F914a1aB57BF"
+  },
+  "faucet": {
+    "chainId": 84532,
+    "faucet": "0x76a39dEE4DF9Cf9c8f9D4b3adc412F99c8dA77E0"
   }
 }

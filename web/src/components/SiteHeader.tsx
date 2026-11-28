@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Wordmark } from "./Logo";
 
 export const NAV = [
+  { href: "/shock/", label: "Fire a shock" },
   { href: "/live/", label: "Live" },
   { href: "/loops/", label: "Loops" },
   { href: "/latency/", label: "Latency" },

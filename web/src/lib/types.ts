@@ -73,5 +73,6 @@ export type Deployments = {
     baseIsCurrency0: boolean;
     deployBlock: number;
   };
+  faucet?: { chainId: number; faucet: string };
   txs?: { label: string; chain: "base" | "lasna" | "uni"; hash: string }[];
 };

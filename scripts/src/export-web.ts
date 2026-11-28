@@ -9,6 +9,7 @@ const origin = read("base-sepolia");
 const reactive = read("lasna");
 const hook = read("unichain-sepolia");
 const extra = existsSync(resolve(dir, "txs.json")) ? JSON.parse(readFileSync(resolve(dir, "txs.json"), "utf8")) : undefined;
-const out = { deployed: Boolean(origin && reactive && hook), network: "testnet", origin, reactive, hook, txs: extra };
+const faucet = read("base-faucet");
+const out = { deployed: Boolean(origin && reactive && hook), network: "testnet", origin, reactive, hook, faucet, txs: extra };
 writeFileSync(resolve(ROOT, "web/src/data/deployments.json"), JSON.stringify(out, null, 2) + "\n");
 console.log(`web deployments: deployed=${out.deployed}`);

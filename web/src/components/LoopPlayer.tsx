@@ -70,10 +70,9 @@ export function LoopPlayer({ loop, title, span: spanIn }: { loop: PlayerLoop; ti
                 <div className="num" style={{ fontSize: 12, color: "var(--ink-3)", marginTop: 6 }}>
                   {prev ? `+${fmtMs(s.t - prev.t)} ms this hop` : "loop origin"}
                 </div>
-                {chainT !== undefined && l.key !== "origin" ? (
+                {chainT !== undefined && l.key === "destination" ? (
                   <div className="num" style={{ fontSize: 12, color: "var(--ink-3)" }}>
-                    chain clock {chainT >= 0 ? "+" : ""}
-                    {fmtMs(chainT)} ms
+                    on-chain {fmtMs(chainT)} ms after the Base block
                   </div>
                 ) : null}
                 {s.block ? (
