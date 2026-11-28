@@ -6,6 +6,7 @@
 
 **Parallax is a cross-chain LVR shield for Uniswap v4 LPs.** A reactive contract on Reactive Lasna watches a reference pool on Base Sepolia. Through a Reactive callback it updates a Uniswap v4 hook on Unichain Sepolia. While the local pool is stale, the hook charges arbitrage a surge fee about as large as the price gap, so the value goes to LPs instead of the first arbitrageur.
 
+- **Try it with a wallet:** https://akinbola247.github.io/parallax-reactive/shock/. Connect MetaMask, switch to Base Sepolia, take test tokens from the in-app faucet, fire a real price shock, and watch its loop close across three chains
 - **Live site:** https://akinbola247.github.io/parallax-reactive/, with pages [/live](https://akinbola247.github.io/parallax-reactive/live/) (shielded vs control monitor), [/loops](https://akinbola247.github.io/parallax-reactive/loops/) (every loop, each with its own page), [/latency](https://akinbola247.github.io/parallax-reactive/latency/), [/mechanism](https://akinbola247.github.io/parallax-reactive/mechanism/), [/contracts](https://akinbola247.github.io/parallax-reactive/contracts/) and [/docs](https://akinbola247.github.io/parallax-reactive/docs/)
 - **Walkthrough video (no voice, 1:55):** [`demo/parallax-walkthrough.webm`](demo/parallax-walkthrough.webm). The narrated shot list is in DEMO_SCRIPT.md
 - **Track:** Reactive Omni Buildathon, *Every Second Counts*
@@ -112,6 +113,7 @@ Storage uses the diamond-storage pattern: `LibShield.Storage` sits at `keccak256
 | pETH / pUSD | Unichain Sepolia | `0xd1Ec9252ABcB844437086F82282E1193B2a9A9bB` / `0x4Aa5cb072f836ed0Bc7fb69E2861F13862B7Ba6b` |
 | **Reference pool** (vanilla v4, 0.05%, no hook) | Base Sepolia (84532) | pool id `0xc8103e4a9533b16e3db6e7f9bef029cac24a16df045ff7328bd3c2fb4e46d0d1` on PoolManager `0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408` |
 | pETH / pUSD | Base Sepolia | `0xd1Ec9252ABcB844437086F82282E1193B2a9A9bB` / `0x4Aa5cb072f836ed0Bc7fb69E2861F13862B7Ba6b` |
+| In-app faucet (20 pETH + 60k pUSD, 10 min cooldown by timestamp) | Base Sepolia | `0x76a39dEE4DF9Cf9c8f9D4b3adc412F99c8dA77E0` |
 
 All addresses, facets included, are in [`contracts/deployments/`](contracts/deployments). Deployment transactions are in `contracts/broadcast/`. The hook diamond was created in Unichain Sepolia tx [`0xc77f68d5…`](https://sepolia.uniscan.xyz/tx/0xc77f68d515bf40e63e1a44159ab57a43aa767ba87e6ea0972760cd1217775434), and the reactive diamond in Lasna tx [`0xd72237fe…`](https://lasna.reactscan.net/tx/0xd72237fe93d3b1d8650b9177bf16c0fcfbb9c25e4a81a926bc84a7f10b808376).
 
@@ -167,7 +169,7 @@ Prerequisites: Foundry ≥ 1.5, Node 22, `jq`, `bc`.
 ```bash
 git clone https://github.com/Akinbola247/parallax-reactive && cd parallax-reactive
 git submodule update --init          # forge-std, v4-core, v4-periphery, solmate, reactive-lib-omni (pinned)
-cd contracts && forge test           # 53 tests
+cd contracts && forge test           # 56 tests
 ```
 
 ### Rehearse the whole loop on forks (no funds needed)
@@ -209,11 +211,12 @@ Web: `cd web && npm ci && npm run dev`. The site reads the chains through public
 
 ## Tests
 
-`forge test`: 53 tests across 5 suites.
+`forge test`: 56 tests across 6 suites.
 
 - `ShieldMath.t.sol`: fee curve and decay, with unit tests and fuzzing (bounds, monotonic in gap and time, symmetry, orientation, validation)
 - `HookDiamond.t.sol`: a real v4 `PoolManager`. Covers mined address flags, selector routing through the diamond, rejection of static-fee pools, `onlyPoolManager`, callback authentication (direct caller, foreign reactive contract), stale-sequence handling, decay by timestamp rather than blocks and immune to cross-chain clock skew, pause, owner-only config, facet upgrade, and shielded vs control economics
 - `ReactiveDiamond.t.sol`: a mocked Omni system contract at `0x8888…`. Covers subscription from the constructor (the diamond is the subscriber), `onlySystem`, payload layout with the reserved first argument, threshold, filters, inverted pools, the origin clock (fuzzed), `pay` and `coverDebt`
+- `Faucet.t.sol`: drip amounts, cooldown measured by timestamp rather than blocks, empty faucet, minter-only mint
 - `FullLoop.t.sol`: a real v4 `Swap` log → `react()` → proxy injection → hook → fee on the next arbitrage, including reversals and a callback gas budget check
 
 ## Known limitations

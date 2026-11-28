@@ -51,6 +51,7 @@ Over 40 shocks on testnet, a swap on Base Sepolia reached the Parallax callback 
 ## Links
 - Repo: https://github.com/Akinbola247/parallax-reactive
 - Live site: https://akinbola247.github.io/parallax-reactive/
+- Fire a shock with your own wallet: https://akinbola247.github.io/parallax-reactive/shock/
 - Loop explorer: https://akinbola247.github.io/parallax-reactive/loops/
 - Latency: https://akinbola247.github.io/parallax-reactive/latency/
 - Demo video: ⟨upload `demo/parallax-walkthrough.webm`, or a re-recording with voice following DEMO_SCRIPT.md, and paste the link here⟩
