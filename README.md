@@ -102,9 +102,17 @@ Storage uses the diamond-storage pattern: `LibShield.Storage` sits at `keccak256
 
 | Contract | Network | Address |
 |---|---|---|
-| Hook diamond | Unichain Sepolia (1301) | _pending deployment_ |
-| Reactive diamond | Reactive Lasna (5318007) | _pending deployment_ |
-| Reference pool (v4 PoolManager) | Base Sepolia (84532) | `0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408`, pool id _pending_ |
+| **Reactive diamond** (reactive contract) | Reactive Lasna (5318007) | [`0x259195A8490e2738f50f48181e577C5Bb8B3E4cd`](https://lasna.reactscan.net/address/0x259195A8490e2738f50f48181e577C5Bb8B3E4cd) |
+| ReactFacet / ReactiveConfigFacet | Reactive Lasna | `0xf74Ee02a19C07914ED2397488287e40123A1796A` / `0x8a2Ecd2FE22d289e58b3fC636a9776A79982cc67` |
+| **Hook diamond** (v4 hook + callback contract) | Unichain Sepolia (1301) | [`0xa89cE82274b7Cdd6408478803Afc9A10FAff9080`](https://sepolia.uniscan.xyz/address/0xa89cE82274b7Cdd6408478803Afc9A10FAff9080). The low 14 bits are `0x1080` = `AFTER_INITIALIZE | BEFORE_SWAP`, CREATE2 salt `0x…9500` |
+| HookFacet / ShieldConfigFacet / CallbackReceiverFacet / TelemetryFacet | Unichain Sepolia | `0x707a8f9786d1d4B1cAAb8F69D6be80b1a5fD0f63` / `0xe7F96F453eE1103CE9120A639B2ED29139F8C3C8` / `0xB911f6524D9a31E81d1ae295010dbdA601A325e5` / `0x63ECdE8b5a9431C3F6dFf723A434F914a1aB57BF` |
+| Shielded pool (dynamic fee, tick spacing 60) | Unichain Sepolia | pool id `0x6e173fca9d67336b5a3eceb74c3174a9ffe6c7c69feb3f6e0ae9cb1e928821d9` |
+| Control pool (same hook, shield off, tick spacing 10) | Unichain Sepolia | pool id `0xcd0592925d670f632888dd2aa03d473c07e5e30fbc7d5640043e1dc15711768b` |
+| pETH / pUSD | Unichain Sepolia | `0xd1Ec9252ABcB844437086F82282E1193B2a9A9bB` / `0x4Aa5cb072f836ed0Bc7fb69E2861F13862B7Ba6b` |
+| **Reference pool** (vanilla v4, 0.05%, no hook) | Base Sepolia (84532) | pool id `0xc8103e4a9533b16e3db6e7f9bef029cac24a16df045ff7328bd3c2fb4e46d0d1` on PoolManager `0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408` |
+| pETH / pUSD | Base Sepolia | `0xd1Ec9252ABcB844437086F82282E1193B2a9A9bB` / `0x4Aa5cb072f836ed0Bc7fb69E2861F13862B7Ba6b` |
+
+All addresses, facets included, are in [`contracts/deployments/`](contracts/deployments). Deployment transactions are in `contracts/broadcast/`. The hook diamond was created in Unichain Sepolia tx [`0xc77f68d5…`](https://sepolia.uniscan.xyz/tx/0xc77f68d515bf40e63e1a44159ab57a43aa767ba87e6ea0972760cd1217775434), and the reactive diamond in Lasna tx [`0xd72237fe…`](https://lasna.reactscan.net/tx/0xd72237fe93d3b1d8650b9177bf16c0fcfbb9c25e4a81a926bc84a7f10b808376).
 
 Third-party addresses (checked against official docs and `cast code` on 2026-11-27):
 
@@ -119,7 +127,17 @@ Third-party addresses (checked against official docs and `cast code` on 2026-11-
 
 ## Full-loop transactions
 
-_Filled in after the testnet benchmark: see the table in [LATENCY.md](LATENCY.md#sample-loops)._
+Each row is one loop: a swap on Base Sepolia, the reactive transaction on Lasna (sent by a Reactive validator to the system contract, which calls our diamond's `react()`), and the callback on Unichain Sepolia (sent to the Reactive callback proxy `0x775c…66C1`, which calls `onReference` on the hook diamond).
+
+| # | Base Sepolia: origin swap | Reactive Lasna: `react()` → `ReferenceForwarded` | Unichain Sepolia: callback → `ReferenceUpdated` | on-chain ms |
+|---|---|---|---|---:|
+| 1 | [`0xd97bda52…3716`](https://sepolia.basescan.org/tx/0xd97bda52af9c1c39f7c54924c84bb6deb0bffe121f1a5c902ab9706684cc3716) | [`0x4aa27353…46a2`](https://lasna.reactscan.net/tx/0x4aa273530344b3c5f3ecff999413cfa767fd2c71c490a55509f800103d4a46a2) | [`0xe3117bf1…2ea5`](https://sepolia.uniscan.xyz/tx/0xe3117bf163582e054e2853b346a14bb60b831ef83b7a3584d4e26a69c60a2ea5) | 2,400 |
+| 2 | [`0xf8e35fbe…3a30`](https://sepolia.basescan.org/tx/0xf8e35fbea6d61dccb95345f32b311f5eb5a1b4a1777b56c95539622cedc83a30) | [`0xba4beaec…6445`](https://lasna.reactscan.net/tx/0xba4beaec6a87c9971ecb95f858194832db608127057de4b36cd5a0d114b86445) | [`0x2152b25c…5009`](https://sepolia.uniscan.xyz/tx/0x2152b25c2840ce08d2110b171df7df1a0390032ffee5766f8f6c75da32d75009) | 2,600 |
+| 3 | [`0x18198be7…06bb`](https://sepolia.basescan.org/tx/0x18198be7c2b90dfa7128a03c391df8188dd42f4cf5ed739b61c566b5d99306bb) | [`0x43413137…0fcd`](https://lasna.reactscan.net/tx/0x43413137be9eecbbca9cc5a8d22778781d2dd2b7f791517a8f6c571f69880fcd) | [`0x49220955…d170`](https://sepolia.uniscan.xyz/tx/0x4922095530b3ea48e4c9074d51a68efac1895190b291f342d87b0449aff3d170) | 1,800 |
+| 4 | [`0xe7182fd4…7620`](https://sepolia.basescan.org/tx/0xe7182fd4199862d20adfb12ddea8cd781109a9fe943de5762215718d38a47620) | [`0x6c12c4e5…19a2`](https://lasna.reactscan.net/tx/0x6c12c4e5db3e904e3c54d23550f92d605a9cffa9390cb980d091894708fd19a2) | [`0xb82c6cfb…9cd2`](https://sepolia.uniscan.xyz/tx/0xb82c6cfbc22bf30199a61d107cfe0e6945f32e353a533d9bbe4f732a76e69cd2) | 1,800 |
+| 5 | [`0x0fb692a9…cc48`](https://sepolia.basescan.org/tx/0x0fb692a9d30e958adbc256f6df05b4a615631e58ad632ca5dd317c72eacfcc48) | [`0x36238fbd…b96e`](https://lasna.reactscan.net/tx/0x36238fbdf8755375f1e19d1d2f44a45b30a7333f2791f4d1106b38d97991b96e) | [`0x3aee88c4…fe2b`](https://sepolia.uniscan.xyz/tx/0x3aee88c4ef5a30e5b737aee911ca2d9a9a7a572d8985b953f0f4b372e607fe2b) | 2,200 |
+
+The benchmark recorded 62 complete loops (40 latency, 22 from the arbitrage races). They are listed with explorer links at https://akinbola247.github.io/parallax-reactive/loops/ and in [`data/`](data). On-chain, the hook reports `telemetry().loopsClosed = 69` (every callback ever accepted, rehearsal shocks included) with 0 stale callbacks, matching the reactive diamond's `forwarded = 69`.
 
 ## Latency
 
@@ -131,7 +149,15 @@ Every forwarded shock produces three on-chain records that share the origin tran
 | Reactive | Lasna | `ReferenceForwarded(seq, tick, move, originBlock, originTimestampMs, originTxHash)` in the `react()` tx |
 | Destination | Unichain Sepolia | `ReferenceUpdated(seq, …, originTxHash, reactiveBlock, reactiveTimestamp, destTimestamp, loopLatencyMs)` in the callback tx |
 
-`scripts/src/bench.ts` fires the shocks, polls all three chains every 100 ms, and records two clocks. The **observer clock** is one process and one wall clock, so it is not affected by skew between chains. The **chain clock** uses block timestamps: Base in milliseconds, Lasna and Unichain in whole seconds. Results and methodology: **[LATENCY.md](LATENCY.md)**.
+`scripts/src/bench.ts` fires the shocks, polls all three chains every 100 ms, and records two clocks. The **chain clock** uses block timestamps (Base in ms, Unichain in s). The **observer clock** is one process and one wall clock, which includes how long public RPC nodes take to serve new data.
+
+| 40 testnet loops | p50 | p95 | max |
+|---|---:|---:|---:|
+| **On-chain: Base block time → Unichain callback block time** | **1,800 ms** | **2,600 ms** | 2,600 ms |
+| Observer: Base receipt seen → Unichain `ReferenceUpdated` seen | 4,044 ms | 4,563 ms | 4,950 ms |
+| Observer: Base receipt seen → Lasna `ReferenceForwarded` seen | 1,835 ms | 2,167 ms | 2,808 ms |
+
+**What it did to a real arbitrageur.** We ran two races of 12 shocks each, with the same bot trading both Unichain pools. In run A the bot reacted immediately: its swaps landed after the callback and paid the surge, so it lost 348 pUSD on the shielded pool and made 284 pUSD on the control pool. In run B it reacted 3 s late: it made 8 pUSD on the shielded pool against 216 pUSD on the control pool. Full method and caveats: **[LATENCY.md](LATENCY.md)**.
 
 ## Reproduce
 
